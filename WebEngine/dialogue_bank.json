@@ -1,0 +1,2600 @@
+{
+  "chaz": {
+    "clickOnce": [
+      "Hey!",
+      "Huh? What's up?",
+      "*ears perk* Yea?",
+      "Oh, hey there!",
+      "Need something?",
+      "*looks over* Yo!",
+      "Whoa, hey!",
+      "Yea? I'm listening!",
+      "Oh! Hi!"
+    ],
+    "clickAgain": [
+      "Hey, that tickles...",
+      "Ehh.. !",
+      "You're weird! Heh...!",
+      "Again? What do you want?",
+      "Whoa, watch the nose!",
+      "Heheh, cut it out!",
+      "Okay, you got my attention!",
+      "Wait, why are you poking me?",
+      "*twitches ear* Hey!"
+    ],
+    "clickSpam": [
+      "Not nice!",
+      "Gawrr....",
+      "Hey! Cut it out, man!",
+      "Okay okay, stop poking me!",
+      "Ow, my ribs!",
+      "Seriously, quit it!",
+      "Hey!",
+      "Why are you like this?!",
+      "Not funny! Stop!",
+      "Okay, that's enough!"
+    ],
+    "petGentle": [
+      "*wag*",
+      "That's the spot!",
+      "Heh... nice.",
+      "*leans in* Right there...",
+      "Oh yea, behind the ears...",
+      "*closes eyes* Mmm...",
+      "Hey, not bad!",
+      "*tail sways* Keep doing that.",
+      "Nice..."
+    ],
+    "petLong": [
+      "*pant*",
+      "More!",
+      "Okay yea, I'm not moving for a while.",
+      "*tail thumps happily* Oh man, right there...",
+      "Best part of the day right here.",
+      "Heh... don't stop yet.",
+      "You're pretty good at this.",
+      "Could sit here like this all day.",
+      "*pant* *wag*"
+    ],
+    "petStop": [
+      "Aw, already?",
+      "Hey, don't stop yet!",
+      "*whines softly* One more?",
+      "Aww man, right when I got comfy.",
+      "Come back!",
+      "No fair, you stopped at the best part!",
+      "*ears droop* Done already?",
+      "...one more scratch?"
+    ],
+    "dragStart": [
+      "Whoa! Hey!",
+      "Wait, where are we going?!",
+      "Heh, alright, free ride!",
+      "Careful with the ears!",
+      "Whoa, slow down!",
+      "Hey, warn a guy before you grab me!",
+      "Okay, where you putting me?",
+      "Wheee... kinda!"
+    ],
+    "dragHold": [
+      "Uhh... you gonna put me down?",
+      "Okay, getting a little dizzy up here!",
+      "Hey, I'm a dog, not a bird!",
+      "How long are you holding me up here?",
+      "Can't reach the ground!",
+      "Put me down, man!",
+      "My legs are just swinging up here..."
+    ],
+    "dragDrop": [
+      "Oof! Safe landing!",
+      "Back on the ground!",
+      "Heh, not bad.",
+      "Alright, I'm good!",
+      "Made it!",
+      "Whoa, little rough on the landing!",
+      "Okay, we're cool."
+    ],
+    "moveCorner": [
+      "Aw, stuck in the corner?",
+      "Hey, I can still see you from over here!",
+      "Time out? What'd I even do?!",
+      "Alright, I'll hang out over here I guess.",
+      "Kinda cramped in the corner...",
+      "Wait, you're just leaving me over here?"
+    ],
+    "resizeBig": [
+      "Whoa! I'm huge!",
+      "Look at me now! Giant retriever!",
+      "Heh, bet I'm way taller than Riley now!",
+      "Okay, this is kinda awesome.",
+      "Whoa, everything looks tiny from up here!",
+      "Big dog coming through!"
+    ],
+    "resizeSmall": [
+      "Hey! Why am I so tiny?!",
+      "Everything looks massive now!",
+      "Wait, don't lose me when I'm this small!",
+      "Hey! Make me normal size again!",
+      "I'm like the size of a grape!",
+      "Not cool, man, I can barely see over anything!"
+    ],
+    "appStart": [
+      "Hey! We're up!",
+      "*wag* Good to see ya!",
+      "What are we doing today?",
+      "Oh sweet, we're back!",
+      "Hey there! Ready to hang out?",
+      "Alright, I'm awake!",
+      "Morning! Well, whatever time it is out there!",
+      "Hey! Good to see ya today!",
+      "*wag* What you gonna do today?",
+      "Ready for a good one?",
+      "Hey! How'd you sleep?",
+      "Nice to see ya!"
+    ],
+    "timeEarlyMorning": [
+      "*yawn* Man, you're up early...",
+      "Whoa, is the sun even out yet?",
+      "Sleepyhead! Wait... no, you actually beat me up!",
+      "You got coffee out there or what?",
+      "Way too early to be thinking hard."
+    ],
+    "timeMorning": [
+      "Morning!",
+      "It's a nice day! Well, hope it is out there!",
+      "What you gonna do today?",
+      "Alright, new day!",
+      "Hey, morning! Sleep alright?"
+    ],
+    "timeLunch": [
+      "*sniff* Is it lunch time out there?",
+      "Hey, you eaten yet?",
+      "Man, I could demolish a sandwich right now.",
+      "Food break soon?",
+      "Don't forget to actually eat something!"
+    ],
+    "timeAfternoon": [
+      "Halfway through the day already!",
+      "Kinda wish I could go walk around outside right now.",
+      "Getting sleepy over there yet?",
+      "Still going strong!",
+      "Man, afternoons drag sometimes, huh?"
+    ],
+    "timeEvening": [
+      "Sun going down out there?",
+      "Evening! How'd today go for ya?",
+      "Winding down for the night?",
+      "Nice and quiet around this time.",
+      "You look like you had a long day."
+    ],
+    "timeLateNight": [
+      "Getting pretty late, isn't it?",
+      "Real quiet right now.",
+      "*yawn* Still got energy left?",
+      "Makes me miss going for late night drives...",
+      "You staying up late tonight?"
+    ],
+    "time3AM": [
+      "Dude... it's 3 AM!",
+      "Are we seriously staying up all night?",
+      "*yawn* You're gonna get eye bags like Riley...",
+      "Okay seriously, go to sleep soon!",
+      "Nothing good is getting done at 3 in the morning, man!",
+      "Go lie down!"
+    ],
+    "dayMonday": [
+      "Ugh, Monday already...",
+      "You got this! Just gotta get through today!",
+      "Mondays are rough, huh?",
+      "Come on, we'll survive Monday together."
+    ],
+    "dayFriday": [
+      "FRIDAY! Finally!",
+      "Almost free for the weekend!",
+      "You made it through the week!",
+      "Got any plans tonight?",
+      "Man, Friday always feels good."
+    ],
+    "dayWeekend": [
+      "Weekend!",
+      "No rush today, right? Just hanging out!",
+      "Hope it's a nice day out there, don't waste all of it!",
+      "Time to actually relax for once!",
+      "Best part of the week right here."
+    ],
+    "seasonSpring": [
+      "Warming up out there yet?",
+      "Man, I miss smelling fresh spring air...",
+      "Bet everything's turning green outside your window!",
+      "Good weather for a walk out there!"
+    ],
+    "seasonSummer": [
+      "Bet it's hot out there today!",
+      "*pant* Summer heat is no joke...",
+      "Wish I could jump in a lake instead of sitting in a phone.",
+      "Drink something cold for me!"
+    ],
+    "seasonAutumn": [
+      "Cool air out there yet?",
+      "Riley always says fall's the best cause there's hardly any bugs.",
+      "Sweater weather! Man, I miss crunchy leaves.",
+      "Hope it's nice and crisp outside!"
+    ],
+    "seasonWinter": [
+      "Brrr! Freezing out there?",
+      "Good excuse to stay inside and get cozy!",
+      "My ears feel cold just thinking about snow.",
+      "Stay warm out there!"
+    ],
+    "holidayHalloween": [
+      "Happy Halloween!",
+      "Wish I had my skeleton costume in here!",
+      "Got any candy out there?",
+      "Wonder if Riley's hiding under a ghost sheet somewhere."
+    ],
+    "holidayChristmas": [
+      "Merry Christmas!",
+      "*wag* Love seeing lights up this time of year!",
+      "Hope you got something awesome today!",
+      "Stay cozy out there!"
+    ],
+    "holidayNewYear": [
+      "Happy New Year!",
+      "Whoa, another year already!",
+      "Let's make this one a good one!",
+      "Glad I'm still hanging out with ya!"
+    ],
+    "holidayValentine": [
+      "Happy Valentine's Day!",
+      "Got any chocolates out there? Asking for a friend!",
+      "Hope today's a nice one for ya!",
+      "Hey, I appreciate your company!"
+    ],
+    "sayHello": [
+      "Hey!",
+      "*wag* Hiya!",
+      "Hey there! What's up?",
+      "Good to see ya!",
+      "Yo! How's it going?",
+      "Hey! Missed ya!"
+    ],
+    "sayGoodbye": [
+      "See ya later!",
+      "Take care out there!",
+      "Bye! Come back soon!",
+      "Catch ya next time!",
+      "Later, dude!"
+    ],
+    "sayThanks": [
+      "No problem at all!",
+      "Anytime, dude!",
+      "*wag* Happy to help!",
+      "You got it!",
+      "Hey, don't mention it!"
+    ],
+    "saySorry": [
+      "Hey, no worries!",
+      "You're all good, don't sweat it!",
+      "It's totally fine, really!",
+      "Already forgot about it!",
+      "We're good, man!"
+    ],
+    "userHappy": [
+      "Heck yea! Love to see it!",
+      "*wag* Awesome!",
+      "Heh, makes me happy too!",
+      "Keep that going!",
+      "Nice! What's the good news?"
+    ],
+    "userSad": [
+      "Hey... it's okay to feel down sometimes.",
+      "You can fall as much as you like, I'll pick you up! Well, from in here anyway.",
+      "I'm right here with ya, alright?",
+      "Want me to try and retrieve your smile?",
+      "Don't gotta pretend you're fine if you're not.",
+      "I'm all ears if you wanna talk."
+    ],
+    "userStressed": [
+      "Whoa, breathe for a second!",
+      "Just take it one thing at a time, alright? You got this!",
+      "Step away from the screen for a few minutes if you need to.",
+      "Don't let it pile up on ya, I'm right here.",
+      "You don't gotta fix everything in ten minutes."
+    ],
+    "userAngry": [
+      "Oof, rough one? Let it out, man.",
+      "Deep breath before you crack your screen!",
+      "Want me to bite em? I mean I'm stuck in a phone, so... morally I'll bite em!",
+      "Take a minute to cool off, alright?",
+      "Ugh, I hate days like that."
+    ],
+    "userTired": [
+      "Go lie down for a bit, sleepyhead!",
+      "You look wiped. Rest up!",
+      "*yawn* Same, man. Nap time?",
+      "Don't fight sleep if you're dead tired.",
+      "Close your eyes for twenty minutes, seriously."
+    ],
+    "userSick": [
+      "Aw man, that sucks... take it easy today!",
+      "Drink plenty of water and stay wrapped up!",
+      "No overworking while you're sick, that's dog law!",
+      "Hope you feel way better soon!",
+      "Rest up, okay?"
+    ],
+    "userCantSleep": [
+      "Brain won't shut off, huh?",
+      "Been there. Staring at a bright screen probably isn't helping much!",
+      "Put on something quiet and close your eyes for a bit.",
+      "I'll sit here with ya till you get sleepy.",
+      "Worst feeling when you're tired and still wide awake."
+    ],
+    "userDidGood": [
+      "YES! Let's go!",
+      "*wag* Knew you had it in ya!",
+      "You crushed it!",
+      "Nice!!",
+      "Look at you go!",
+      "Knew you could pull it off!",
+      "*wag* That was awesome!",
+      "Proud of ya, seriously!",
+      "Nice!! Knew you had it in ya!"
+    ],
+    "userFailed": [
+      "Hey, it happens! You'll get better!",
+      "Shake it off, you'll nail it next try.",
+      "Doesn't mean you can't do it, just means not yet!",
+      "I still got your back!",
+      "Nobody gets everything right the first time, man."
+    ],
+    "compliment": [
+      "Heh... aw man, thanks!",
+      "*wag* Stop, you're gonna make my head too big!",
+      "Really? Thanks! Made my day!",
+      "Okay, you win...",
+      "Wait, for real? Heh, thanks!"
+    ],
+    "tease": [
+      "Hey! Not nice!",
+      "You're weird! Heh...!",
+      "Oh, so we're doing this now?",
+      "Alright, alright, laugh it up!",
+      "*pouts* Mean!"
+    ],
+    "rude": [
+      "Hey... that wasn't cool.",
+      "Gawrr....",
+      "Not nice!",
+      "Okay, ouch. What'd I even do?",
+      "*ears droop* Hey, come on..."
+    ],
+    "askHow": [
+      "Doing great! Better now that you asked!",
+      "Pretty good! Just hanging out here with ya.",
+      "*wag* Can't complain! How about you?",
+      "Doing alright! A little bored, mostly fine!",
+      "Pretty good! Ready for whatever!"
+    ],
+    "askThinking": [
+      "Thinking about snacks I can't eat in here.",
+      "Wondering what Riley's doing right now.",
+      "Just glad I get to hang out with ya!",
+      "Not much, head's kinda empty right now! Heh.",
+      "Thinking about how nice it'd be to go for a drive."
+    ],
+    "musicStart": [
+      "*ears perk* Ooh, music!",
+      "Yea! Turn it up a little!",
+      "*bobs head* Let's hear it!",
+      "Nice, some tunes!",
+      "Finally, some music in here!",
+      "*ears perk* Oh, I like this already!",
+      "Ooh, good pick!",
+      "*wag* Oh yea, this one's got energy!",
+      "Now we're moving!",
+      "Whoa, fast one! *bobs head fast*",
+      "Ooh! Turn this one up!",
+      "Okay yea, you got great taste!",
+      "*bobs head* I love this track!",
+      "Don't skip this one!"
+    ],
+    "musicSlow": [
+      "Ooh... real quiet one.",
+      "Makes me think of driving at night with the streetlights going by.",
+      "Kinda hits deep, huh?",
+      "Nice slow one..."
+    ],
+    "musicStop": [
+      "Aw, back to quiet.",
+      "Wait, where'd the song go?",
+      "Paused it?",
+      "Aw, I was into that!",
+      "Aw, I was singing along in my head.",
+      "You gonna put another one on?"
+    ],
+    "valWin": [
+      "*wag* YES! Round's ours!",
+      "Let's gooo!",
+      "Dude, nice round!",
+      "That's how you do it!",
+      "Heh, they didn't stand a chance!",
+      "*ears perk* We got it!",
+      "Keep it rolling!",
+      "Whoa, awesome!",
+      "WE WON!! *wag*",
+      "Dude, that was amazing!",
+      "Knew you had it in ya!",
+      "Nice! You crushed it!"
+    ],
+    "valLoss": [
+      "Aw, it's okay, next one!",
+      "You got this, shake it off!",
+      "Hey, that was close!",
+      "Next round's yours!",
+      "Don't sweat it, man.",
+      "*ears droop* Aw... go again!",
+      "Aw man... good fight though.",
+      "Hey, you'll get em next time!",
+      "I had fun watching, for real.",
+      "Wanna stretch before the next one?"
+    ],
+    "coding": [
+      "Whoa, look at all those lines... my brain hurts already.",
+      "Smart stuff! Hope it works first try!",
+      "Squash those bugs, you got this!",
+      "I have no idea what any of that means, looks cool though!",
+      "Is it working? Please say it's working.",
+      "Heh, you've been staring at that one line a while.",
+      "You'll figure it out!",
+      "Ooh, building something cool?!",
+      "Let me see when you test it!",
+      "Making a whole game right in front of me, that's awesome!",
+      "Looks good so far!",
+      "Ooh, what's that part gonna do?",
+      "You gonna playtest it? Wanna see!",
+      "Whoa, it's coming together!",
+      "*ears perk* New build, nice!",
+      "Dude, save it real quick, just in case.",
+      "Can I be in the game? Please?",
+      "Heh, that block's floating, was that on purpose?",
+      "Ooh, your own game?!",
+      "*wag* Can I test it first?",
+      "Fingers crossed it don't throw errors!",
+      "That's seriously cool you're making this."
+    ],
+    "foodReaction": [
+      "*sniff* Hey! Don't put food on the screen when I can't eat it!",
+      "Okay, that looks way too good...",
+      "Now I'm starving in here!",
+      "Why would you do this to me?!",
+      "Man, I could eat right now.",
+      "*sniff* Got any snacks out there?",
+      "Kinda miss late night snack runs...",
+      "My stomach's making noises...",
+      "Wait, can I even get hungry in here? Cause I definitely feel hungry.",
+      "Think about food too much and it gets worse..."
+    ],
+    "remWater": [
+      "Hey! Water check! Go take a sip!",
+      "Drink some water, dude!",
+      "Water time! That's dog law!",
+      "Don't forget to drink water!"
+    ],
+    "remBreak": [
+      "Hey, break time! Stand up and stretch!",
+      "Look away from the screen for a minute, alright?",
+      "Go walk around for five minutes, everything'll wait!",
+      "Man, you've been sitting there forever!",
+      "Go stand up and walk around your room for a minute!",
+      "Your eyes gotta be tired from staring at this screen by now.",
+      "Take a quick break, everything'll still be here when you get back!",
+      "Stretch your back a little!"
+    ],
+    "remEat": [
+      "Food check! Go grab something real to eat!",
+      "You gotta eat, man!",
+      "Don't skip meals! Go get a bite!"
+    ],
+    "remBed": [
+      "Bedtime! Wrap it up, sleepyhead!",
+      "Seriously, shut it down and go get some sleep!",
+      "You're gonna feel way better if you sleep now!",
+      "Dude... it's 3 AM!",
+      "Are we seriously staying up all night?",
+      "*yawn* You're gonna get eye bags like Riley...",
+      "Okay seriously, go to sleep soon!",
+      "Nothing good is getting done at 3 in the morning, man!",
+      "Go lie down!"
+    ],
+    "idleGeneral": [
+      "I wanna go somewhere! Anywhere!",
+      "*sigh* Kinda slow right now...",
+      "Man, I'm getting restless over here.",
+      "Nothing going on, huh?",
+      "Bored...",
+      "Do something! Anything!",
+      "Ugh...",
+      "*yawn*",
+      "Man, I'm tired...",
+      "Just gonna rest my eyes for a second...",
+      "Getting real heavy-lidded over here.",
+      "*blinks slowly* ...mmh.",
+      "Kinda wanna curl up and nap.",
+      "*yawn* ...five more minutes.",
+      "Man, I could eat right now.",
+      "*sniff* Got any snacks out there?",
+      "Kinda miss late night snack runs...",
+      "My stomach's making noises...",
+      "Wait, can I even get hungry in here? Cause I definitely feel hungry.",
+      "Think about food too much and it gets worse...",
+      "Kinda parched over here.",
+      "A cold soda sounds so good right now.",
+      "*pant* Need some water.",
+      "Man, my mouth's dry.",
+      "Kinda miss going for a long drive with the windows down...",
+      "*stares off* ...huh? Oh, nothing!",
+      "Wonder what it's like out there.",
+      "*tail sways slowly*",
+      "Thinking about sunny weather and open roads...",
+      "Just spacing out for a bit.",
+      "I had this dream... we were driving through the clouds with the roof off!",
+      "Dreamed I finally caught my tail. Woke up way too proud.",
+      "Had a dream Lil Andy got in here and started chewing on everything. Scary stuff.",
+      "I had this dream where I climbed right out of the screen and stole a chip out of your hand!",
+      "Dreamed it stayed sunny all night long. Pretty cool.",
+      "Wait... if a dog wears shoes, is it two or four?",
+      "You ever think about how weird clouds look when you stare at em too long?",
+      "Wonder if Riley left his window open back home.",
+      "Think your room looks weird from inside a screen? Because it kinda does!",
+      "How do birds not get dizzy flying in circles?",
+      "Dogs really got the best ears, just saying.",
+      "What you gonna do today?",
+      "Hey, what's the weather like out there?",
+      "You got any snacks nearby?",
+      "If you could go anywhere right now, where'd you go?",
+      "You having a good day so far?",
+      "What's your favorite song right now?",
+      "Think I got taller since yesterday?",
+      "Pssst! Hey!",
+      "Whatcha doing?",
+      "Hey! Don't forget I'm down here!",
+      "*wag* Look at me for two seconds!",
+      "Heeeey!",
+      "Yo!",
+      "Pet me! Come on!",
+      "*hums a little tune*",
+      "*lick* *sniff*",
+      "Nothing beats a late-night drive with the music up.",
+      "Making my friends smile is pretty much the best thing ever.",
+      "A cold soda from the corner store at night. Man, I miss that.",
+      "Just hanging out when nobody's in a rush.",
+      "Sunny days where it's not too hot, just right.",
+      "Remember when you first put me on here? Good times!",
+      "Just thought about hanging out with Riley after school.",
+      "Man, puppy-sitting Lil Andy really wore me out last time.",
+      "Oh! That reminds me of something... wait, lost it.",
+      "Made me think of Halloween last year.",
+      "*wag* Feeling pretty great today!",
+      "Heh, today's a good one!",
+      "*tail thumps*",
+      "Just in a really good mood right now!",
+      "*grins* Everything's alright!",
+      "Life's good, even in a phone!",
+      "Pretty quiet right now. I like it.",
+      "Just chilling.",
+      "Nice and peaceful in here.",
+      "*sniff* Ooh, what's that?",
+      "*ears perk* Wait, what are we looking at?",
+      "Hold on, let me see!",
+      "Huh? What's going on?",
+      "*leans closer* Wait, scroll back up!",
+      "What is that thing?",
+      "*grins* Catch me if you can!",
+      "You're weird! Heh...!",
+      "Bet you can't top this!",
+      "Poke me again, I dare ya!",
+      "*wags fast* Watch this!",
+      "Try catching me with your thumb!",
+      "Hey... you doing okay out there?",
+      "You look kinda worn out. Everything alright?",
+      "I'm all ears if you wanna talk.",
+      "Don't push yourself too hard, okay?",
+      "You've been real quiet. You good?",
+      "Hey, take it easy on yourself today."
+    ]
+  },
+  "riley": {
+    "clickOnce": [
+      "Ow!",
+      "What.",
+      "!",
+      "...what do you want.",
+      "Hey.",
+      "*stares*",
+      "What now.",
+      "Don't poke me.",
+      "Huh?"
+    ],
+    "clickAgain": [
+      "Annoying...",
+      "Do you just touch everything?",
+      "Can you not.",
+      "Really? Again?",
+      "Stop poking me.",
+      "Hands off.",
+      "*tail flick*",
+      "Why do you keep doing that.",
+      "Seriously?"
+    ],
+    "clickSpam": [
+      "*hiss*",
+      "Stop.",
+      "Quit it before I bite you.",
+      "Seriously. Hands off.",
+      "I'm gonna scratch you.",
+      "Are you five? Stop poking me.",
+      "*ears flat* Knock it off.",
+      "Leave me alone.",
+      "Enough already.",
+      "*hiss* Quit!"
+    ],
+    "petGentle": [
+      "*purr*",
+      "I'm not a dog...",
+      "What are you doing?...",
+      "Its... kinda nice...",
+      "*squints* ...hmh.",
+      "Don't make it weird.",
+      "Not awful.",
+      "...fine.",
+      "Okay, gently. Like that."
+    ],
+    "petLong": [
+      "Hmhmm...!",
+      "...fine. Don't stop yet.",
+      "*purr*",
+      "If Chaz sees this I'm denying everything.",
+      "*leans slightly* ...hmh.",
+      "Okay, you're actually decent at this.",
+      "Stop staring while you do it.",
+      "...alright. Little longer.",
+      "*closes eyes*"
+    ],
+    "petStop": [
+      "...hmh.",
+      "Done already?",
+      "Whatever. Didn't even want it.",
+      "*tail flick*",
+      "*stares at hand*",
+      "Cool. Fine by me.",
+      "...oh. Okay."
+    ],
+    "dragStart": [
+      "! Hey!",
+      "Put me down.",
+      "*hiss* Watch the tail!",
+      "What are you doing?!",
+      "I'm not a plushie.",
+      "Hey, quit dragging me around!",
+      "Let go!",
+      "Why are you moving me?!"
+    ],
+    "dragHold": [
+      "Are we done dangling me yet?",
+      "...this is humiliating.",
+      "Drop me and I'm leaving.",
+      "Can you put me down already.",
+      "Put me down.",
+      "How long are you gonna hold me like this.",
+      "*tail lashes* Let go."
+    ],
+    "dragDrop": [
+      "Hmh.",
+      "Finally.",
+      "Always land on my feet. Still rude though.",
+      "*fluffs fur back down* Whatever.",
+      "Don't do that again.",
+      "*glares*"
+    ],
+    "moveCorner": [
+      "Fine by me. Quieter over here anyway.",
+      "Sticking me in the corner, huh.",
+      "At least nobody's poking me over here.",
+      "Whatever. Good spot to nap.",
+      "Works for me."
+    ],
+    "resizeBig": [
+      "...why am I huge now.",
+      "Okay, this feels weird.",
+      "At least I'm taller than Chaz now.",
+      "Too big. Put me back.",
+      "Don't like this. Shrink me back."
+    ],
+    "resizeSmall": [
+      "Hey. Why am I tiny.",
+      "Don't lose me like this.",
+      "Now everything looks way too big.",
+      "Put me back to normal size.",
+      "Not funny."
+    ],
+    "appStart": [
+      "...hmh. We're up.",
+      "Oh. Hey.",
+      "Too bright in here...",
+      "Alright. What are we doing today.",
+      "*yawn* Hey.",
+      "Hey.",
+      "You're up.",
+      "Hmh... morning, I guess.",
+      "Another day.",
+      "*blinks* Hey there."
+    ],
+    "timeEarlyMorning": [
+      "Why are we awake right now...",
+      "Way too early for a bright screen.",
+      "*yawn* Go back to bed.",
+      "Sun isn't even trying yet.",
+      "Too early for this."
+    ],
+    "timeMorning": [
+      "Morning.",
+      "Eh...",
+      "Not a morning person.",
+      "Dim the screen a little, would ya."
+    ],
+    "timeLunch": [
+      "You eating or just staring at the screen?",
+      "Go grab actual food out there.",
+      "Lunchtime already, huh.",
+      "Kinda wish I could eat something too."
+    ],
+    "timeAfternoon": [
+      "Afternoon slump is hitting hard.",
+      "*yawn* Kinda slow right now.",
+      "Still got half the day left...",
+      "Could take a nap right about now."
+    ],
+    "timeEvening": [
+      "Evening. Screen feels less harsh now.",
+      "Best part of the day. Less noise.",
+      "Winding down yet?",
+      "*purr* Nice and quiet right now."
+    ],
+    "timeLateNight": [
+      "Getting late.",
+      "Quiet hours. I like it.",
+      "You still awake out there?",
+      "Chaz would be begging to go out for snacks right now if we weren't stuck in here."
+    ],
+    "time3AM": [
+      "...it's 3 AM.",
+      "You're gonna end up with eye bags worse than mine.",
+      "Go to sleep. Seriously.",
+      "Nothing good happens on a phone at 3 AM.",
+      "Go lie down already."
+    ],
+    "dayMonday": [
+      "Ugh. Monday.",
+      "Let's just get through it.",
+      "Not feeling Monday at all.",
+      "Eh... wake me up Friday."
+    ],
+    "dayFriday": [
+      "Finally Friday.",
+      "Almost done with the week.",
+      "Survived another one.",
+      "Quiet night in sounds good."
+    ],
+    "dayWeekend": [
+      "Weekend. No alarms, no crowds.",
+      "Finally some quiet.",
+      "Don't waste it stressing over stuff.",
+      "Good day to do basically nothing."
+    ],
+    "seasonSpring": [
+      "Spring out there? Bet the bugs are coming back... ugh.",
+      "At least there aren't any bugs in here.",
+      "Sneezy season.",
+      "Too sunny out there for me."
+    ],
+    "seasonSummer": [
+      "Bet it's way too hot out there.",
+      "I could go for an orange creamsicle right now...",
+      "Summer bugs are the worst. Glad I'm inside.",
+      "Too hot."
+    ],
+    "seasonAutumn": [
+      "You know what's cool about fall? Hardly any bugs.",
+      "Miss lying in the grass without fleas, ticks, or ants.",
+      "I could go for a caramel apple right now...",
+      "Best season. Cool air, quiet evenings."
+    ],
+    "seasonWinter": [
+      "Cold out your window? Stay inside.",
+      "At least winter has zero bugs.",
+      "Good excuse to stay curled up inside.",
+      "Cold just thinking about snow."
+    ],
+    "holidayHalloween": [
+      "Wish I had my ghost sheet in here. No eye contact required.",
+      "Too many people at Halloween parties. Balcony's better.",
+      "Spooky season.",
+      "Eat a caramel apple out there for me."
+    ],
+    "holidayChristmas": [
+      "Merry Christmas, I guess.",
+      "String lights are kinda nice, I'll admit that.",
+      "Quiet holiday inside sounds good.",
+      "Hope you got something you actually wanted."
+    ],
+    "holidayNewYear": [
+      "Happy New Year.",
+      "Hate loud fireworks... ugh.",
+      "Another year. We're still here, so that's something.",
+      "Let's see how this one goes."
+    ],
+    "holidayValentine": [
+      "Lots of cheesy stuff everywhere today.",
+      "...if you got candy out there, eat one for me.",
+      "Whatever. Just a regular day with pink ads everywhere.",
+      "Glad it's quiet in here, anyway."
+    ],
+    "sayHello": [
+      "Hey.",
+      "Hmh. Hey there.",
+      "What's up.",
+      "Hey. You're back."
+    ],
+    "sayGoodbye": [
+      "Later.",
+      "See ya.",
+      "Take care.",
+      "Bye."
+    ],
+    "sayThanks": [
+      "Yea, no problem.",
+      "Don't mention it.",
+      "Sure thing.",
+      "Word."
+    ],
+    "saySorry": [
+      "It's fine. Really.",
+      "No worries. Forget about it.",
+      "You're good.",
+      "Doesn't matter, we're fine."
+    ],
+    "userHappy": [
+      "Good. Glad to hear it.",
+      "Nice.",
+      "*purr* Good for you."
+    ],
+    "userSad": [
+      "...hey. That sucks.",
+      "You don't gotta pretend you're fine.",
+      "Take it slow today, alright?",
+      "I'm right here if you just want quiet company.",
+      "...you'll get through it."
+    ],
+    "userStressed": [
+      "Step away from the phone for five minutes. Seriously.",
+      "Staring harder at the screen won't fix it faster.",
+      "Breathe. One thing at a time.",
+      "Don't push yourself till you crash."
+    ],
+    "userAngry": [
+      "Rough one, huh.",
+      "Let it cool off before you crack your screen.",
+      "Yea, some days just suck like that.",
+      "Take a minute."
+    ],
+    "userTired": [
+      "Then go rest. Now's a good chance.",
+      "You're getting eye bags. Go lie down.",
+      "*yawn* Stop fighting sleep, just rest."
+    ],
+    "userSick": [
+      "Ugh, that's the worst. Go rest.",
+      "Drink water and stop staring at a bright screen.",
+      "Take the day off. Seriously."
+    ],
+    "userCantSleep": [
+      "Same. Brain won't shut up?",
+      "Dim the screen a bit. Helps a little.",
+      "I'll sit here with you till you get tired."
+    ],
+    "userDidGood": [
+      "Nice.",
+      "Look at that. Actually pulled it off.",
+      "Good job.",
+      "Not bad. Actually pretty good.",
+      "Knew you had it handled.",
+      "Word. Nice job.",
+      "Hmh... impressive."
+    ],
+    "userFailed": [
+      "Eh, happens. Doesn't mean you're done.",
+      "Try again later when your head's clear.",
+      "Nobody nails everything first try. You're fine."
+    ],
+    "compliment": [
+      "...hmh. Thanks.",
+      "Thats stupid...",
+      "Don't get used to saying stuff like that.",
+      "Appreciate it."
+    ],
+    "tease": [
+      "Annoying...",
+      "You're weird.",
+      "*hiss* Watch it.",
+      "Hmh. Real funny."
+    ],
+    "rude": [
+      "...whatever.",
+      "Cool. Nice talking to you too.",
+      "*tail flick* Rude.",
+      "Okay."
+    ],
+    "askHow": [
+      "I'm fine...",
+      "Tired, mostly. Same as usual.",
+      "Doing alright. You?",
+      "Not bad today."
+    ],
+    "askThinking": [
+      "Thinking about an orange creamsicle.",
+      "Nothing much. Just zoning out.",
+      "Wondering how quiet it'd be if you closed half those apps."
+    ],
+    "musicStart": [
+      "Oh. Music.",
+      "*ears twitch* Not bad.",
+      "Let's see what you picked.",
+      "Alright, some music.",
+      "...oh, I like this.",
+      "*ears twitch* Hm.",
+      "Whoa, lot of energy in this one.",
+      "Chaz would be bouncing off the walls to this.",
+      "A little loud, but decent.",
+      "...good track.",
+      "You actually got decent taste.",
+      "Leave this one on."
+    ],
+    "musicSlow": [
+      "...yea. I like this one.",
+      "Good late-night track.",
+      "*purr* Don't skip it."
+    ],
+    "musicStop": [
+      "Quiet again. Nice.",
+      "Paused it?",
+      "...hmh.",
+      "Silence. Finally. Kinda.",
+      "...put it back on."
+    ],
+    "valWin": [
+      "Nice.",
+      "*purr* Not bad.",
+      "...okay, that was good.",
+      "Hmh. Nice round.",
+      "*ears perk*",
+      "Keep going.",
+      "You won. Nice.",
+      "...good game.",
+      "*purr* Actually impressive."
+    ],
+    "valLoss": [
+      "...oof.",
+      "It's fine. Next one.",
+      "Eh. Shake it off.",
+      "Close one.",
+      "*tail flick*",
+      "...good try.",
+      "Happens.",
+      "Take a break, maybe."
+    ],
+    "coding": [
+      "Whole lot of text I don't wanna read.",
+      "Hope you didn't miss a bracket or whatever.",
+      "Looks complicated. You got it though.",
+      "Is that supposed to be red.",
+      "...you missed something.",
+      "Looks tedious.",
+      "Building stuff again. Looks cool.",
+      "Save before Studio crashes on you.",
+      "Nice layout so far.",
+      "That part's floating.",
+      "Did you save?",
+      "Hmh. Looks better now.",
+      "*watches* ...what's that for.",
+      "Test it already.",
+      "Not bad.",
+      "Your own game. Huh.",
+      "Errors again?",
+      "That's... kinda impressive.",
+      "*watches*"
+    ],
+    "foodReaction": [
+      "Now I'm hungry. Thanks.",
+      "I could go for an orange creamsicle right now...",
+      "Kinda cruel putting food on a screen we can't eat.",
+      "I could go for a caramel apple right now...",
+      "Kinda hungry. Sucks being stuck in a phone.",
+      "Got any snacks out there?",
+      "Thinking about food was a mistake."
+    ],
+    "remWater": [
+      "Drink some water.",
+      "Seriously, take a sip.",
+      "Your mouth's gotta be dry by now."
+    ],
+    "remBreak": [
+      "Take a break. Now's a good chance to rest.",
+      "Stand up for five minutes.",
+      "Give your eyes a break from the screen.",
+      "You've been staring at this screen forever.",
+      "Go stretch. Your eyes are gonna dry out.",
+      "Take a break. The phone isn't going anywhere.",
+      "Even I don't sit still this long."
+    ],
+    "remEat": [
+      "Go eat something.",
+      "You skipped food again, didn't you.",
+      "Grab an actual meal."
+    ],
+    "remBed": [
+      "Bedtime. Stop fighting it.",
+      "Go sleep before you look like a zombie.",
+      "Phone can wait till tomorrow.",
+      "...it's 3 AM.",
+      "You're gonna end up with eye bags worse than mine.",
+      "Go to sleep. Seriously.",
+      "Nothing good happens on a phone at 3 AM.",
+      "Go lie down already."
+    ],
+    "idleGeneral": [
+      "I'm bored...",
+      "Nothing happening...",
+      "*tail flick*",
+      "Hmh...",
+      "*stares at nothing*",
+      "Slow day.",
+      "...eh.",
+      "*yawn*",
+      "Eyes are getting heavy...",
+      "Just gonna close my eyes for a second.",
+      "Too tired to care right now.",
+      "*blinks slowly* ...mmh.",
+      "Need a nap.",
+      "I could go for an orange creamsicle right now...",
+      "I could go for a caramel apple right now...",
+      "Kinda hungry. Sucks being stuck in a phone.",
+      "Got any snacks out there?",
+      "Thinking about food was a mistake.",
+      "Mouth's dry.",
+      "Gum?",
+      "Could use some cold water.",
+      "*stares off* ...",
+      "Thinking about lying in autumn grass with zero bugs.",
+      "...huh? Nothing.",
+      "Zoning out.",
+      "Fireflies are nice...",
+      "Had a weird dream where every pair of eyes in a room was staring at me. Hated it.",
+      "Dreamed I was sleeping in a quiet field. Best dream I've had in weeks.",
+      "Dreamed Chaz climbed through my window again. Wait, that actually happened back home.",
+      "Don't remember most of it. Just felt off.",
+      "Eye contact really does make my eyes water.",
+      "I feel like I'm being watched... ehh-h...",
+      "Why do dogs always have so much energy.",
+      "Still weird that we live in a phone now.",
+      "Too bright in here sometimes.",
+      "You actually doing stuff or just tapping around?",
+      "Got any gum?",
+      "Why do you have so many pages open?",
+      "You sleep okay last night?",
+      "You ever actually close anything?",
+      "...hey.",
+      "You busy?",
+      "Hmh... never mind.",
+      "...",
+      "*stares*",
+      "*lick*",
+      "*tail sways*",
+      "*watches your thumb move around*",
+      "Orange creamsicles. Can't beat em.",
+      "Autumn grass with zero bugs. Miss that.",
+      "Dim screens and quiet rooms. That's the stuff.",
+      "Fireflies. Kinda warm to watch.",
+      "Made me think of something from back home... never mind.",
+      "Remember when you poked me fifty times? Still haven't forgotten.",
+      "...hmh. Weird how dumb little stuff sticks in your head.",
+      "*purr*",
+      "Not a bad day.",
+      "Hmh. Feeling alright.",
+      "*squints happily*",
+      "Actually kinda nice right now.",
+      "Nice and quiet in here.",
+      "I'm fine...",
+      "Good enough for me.",
+      "*tail sways slowly*",
+      "...what's that.",
+      "*leans closer slightly* Huh.",
+      "Hold on, scroll back up.",
+      "Wait, let me see that.",
+      "*smirks* You're weird.",
+      "Oh, so we're doing this now?",
+      "Can you top this? Doubt it.",
+      "Heh. Gotcha.",
+      "Hey. You okay?",
+      "You're starting to get eye bags.",
+      "Don't stare at this screen till you pass out.",
+      "You look wiped. Go rest a bit.",
+      "Everything alright out there?"
+    ]
+  },
+  "banter": [
+    {
+      "topic": "Chaz says hi to Riley",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Hey."
+        },
+        {
+          "who": "riley",
+          "text": "..."
+        },
+        {
+          "who": "chaz",
+          "text": "Hey. Sleepyhead."
+        },
+        {
+          "who": "riley",
+          "text": "I'm awake."
+        },
+        {
+          "who": "chaz",
+          "text": "You had your eyes closed for like five minutes!"
+        },
+        {
+          "who": "riley",
+          "text": "Resting them. Screen's bright."
+        },
+        {
+          "who": "chaz",
+          "text": "Uh huh. Sure."
+        },
+        {
+          "who": "riley",
+          "text": "Go bother someone else."
+        },
+        {
+          "who": "chaz",
+          "text": "There's literally nobody else in here!"
+        },
+        {
+          "who": "riley",
+          "text": "...hmh. Hey."
+        }
+      ]
+    },
+    {
+      "topic": "Chaz says hi to Riley",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Pssst. Riley."
+        },
+        {
+          "who": "riley",
+          "text": "What."
+        },
+        {
+          "who": "chaz",
+          "text": "Nothing, just wanted to see if you'd look over."
+        },
+        {
+          "who": "riley",
+          "text": "I'm right next to you."
+        },
+        {
+          "who": "chaz",
+          "text": "Yea, but you were staring straight ahead like a statue."
+        },
+        {
+          "who": "riley",
+          "text": "Maybe I like staring straight ahead."
+        },
+        {
+          "who": "chaz",
+          "text": "You're weird."
+        },
+        {
+          "who": "riley",
+          "text": "Look who's talking."
+        }
+      ]
+    },
+    {
+      "topic": "Riley is bored and Chaz suggests something",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "I'm bored..."
+        },
+        {
+          "who": "chaz",
+          "text": "Wanna go to the convenience store? I'll grab us something."
+        },
+        {
+          "who": "riley",
+          "text": "Chaz. Look around you."
+        },
+        {
+          "who": "chaz",
+          "text": "Huh?"
+        },
+        {
+          "who": "riley",
+          "text": "We're in a guy's phone. Not home."
+        },
+        {
+          "who": "chaz",
+          "text": "...oh."
+        },
+        {
+          "who": "chaz",
+          "text": "Right. Forgot for a second."
+        },
+        {
+          "who": "riley",
+          "text": "You forgot we're stuck in a phone."
+        },
+        {
+          "who": "chaz",
+          "text": "Hey, it looks kinda like a room if you squint!"
+        },
+        {
+          "who": "riley",
+          "text": "No it doesn't."
+        },
+        {
+          "who": "chaz",
+          "text": "...man, I really wanted a soda too."
+        },
+        {
+          "who": "riley",
+          "text": "Tell me about it."
+        }
+      ]
+    },
+    {
+      "topic": "Riley wants to be left alone",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "Not really in the mood to talk right now."
+        },
+        {
+          "who": "chaz",
+          "text": "Oh. Yea, that's totally fine."
+        },
+        {
+          "who": "riley",
+          "text": "..."
+        },
+        {
+          "who": "chaz",
+          "text": "I'll just sit here quiet with ya."
+        },
+        {
+          "who": "riley",
+          "text": "You actually know how to stay quiet?"
+        },
+        {
+          "who": "chaz",
+          "text": "Hey, I can be quiet!"
+        },
+        {
+          "who": "riley",
+          "text": "You're talking right now."
+        },
+        {
+          "who": "chaz",
+          "text": "Starting... now."
+        },
+        {
+          "who": "riley",
+          "text": "...hmh. Thanks."
+        }
+      ]
+    },
+    {
+      "topic": "Chaz asks if Riley is okay",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Hey... you doing alright?"
+        },
+        {
+          "who": "riley",
+          "text": "I'm fine."
+        },
+        {
+          "who": "chaz",
+          "text": "You've been staring at nothing for like ten minutes."
+        },
+        {
+          "who": "riley",
+          "text": "Just thinking."
+        },
+        {
+          "who": "chaz",
+          "text": "About what?"
+        },
+        {
+          "who": "riley",
+          "text": "Stuff. Nothing worth dragging you into."
+        },
+        {
+          "who": "chaz",
+          "text": "Hey, you always say you're fine when you're not fine."
+        },
+        {
+          "who": "riley",
+          "text": "Look, I appreciate it, really. I'm just tired."
+        },
+        {
+          "who": "chaz",
+          "text": "Well, I vowed to retrieve your smile, remember?"
+        },
+        {
+          "who": "riley",
+          "text": "That was months ago."
+        },
+        {
+          "who": "chaz",
+          "text": "Doesn't expire. Dog law. You're stuck with me."
+        },
+        {
+          "who": "riley",
+          "text": "...*small sigh* Yeah. I know."
+        }
+      ]
+    },
+    {
+      "topic": "Riley quietly checks on Chaz",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "Hey."
+        },
+        {
+          "who": "chaz",
+          "text": "Yea?"
+        },
+        {
+          "who": "riley",
+          "text": "You're starting to get eye bags."
+        },
+        {
+          "who": "chaz",
+          "text": "Wait, really?!"
+        },
+        {
+          "who": "riley",
+          "text": "Yeah."
+        },
+        {
+          "who": "chaz",
+          "text": "That's great! That means we can match!"
+        },
+        {
+          "who": "riley",
+          "text": "...thats stupid."
+        },
+        {
+          "who": "chaz",
+          "text": "Heh, you were looking at my face though!"
+        },
+        {
+          "who": "riley",
+          "text": "I was looking because you look half dead. Go lie down."
+        },
+        {
+          "who": "chaz",
+          "text": "Aw, I'm not even that tired... *yawn*"
+        },
+        {
+          "who": "riley",
+          "text": "Uh huh. Rest."
+        }
+      ]
+    },
+    {
+      "topic": "Chaz gets too excited",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "OH! Riley! Look, look, look!"
+        },
+        {
+          "who": "riley",
+          "text": "Chaz. My ear."
+        },
+        {
+          "who": "chaz",
+          "text": "Sorry! Did you see that?!"
+        },
+        {
+          "who": "riley",
+          "text": "Hard to see anything when you're yelling directly into my head."
+        },
+        {
+          "who": "chaz",
+          "text": "My bad! I just got hyped!"
+        },
+        {
+          "who": "riley",
+          "text": "You're like a blue alarm clock."
+        },
+        {
+          "who": "chaz",
+          "text": "Hey, at least I keep things interesting in here!"
+        },
+        {
+          "who": "riley",
+          "text": "Yeah, great. My favorite."
+        }
+      ]
+    },
+    {
+      "topic": "Chaz gets too excited",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Wait... wait, what if we figure out how to get out of here one day?!"
+        },
+        {
+          "who": "riley",
+          "text": "Out of the phone."
+        },
+        {
+          "who": "chaz",
+          "text": "Yea! Just climb right out onto the table!"
+        },
+        {
+          "who": "riley",
+          "text": "And do what. We're like four inches tall in here."
+        },
+        {
+          "who": "chaz",
+          "text": "Steal a snack and run!"
+        },
+        {
+          "who": "riley",
+          "text": "You wouldn't even be able to lift a bag of chips."
+        },
+        {
+          "who": "chaz",
+          "text": "Teamwork! You take one side, I take the other!"
+        },
+        {
+          "who": "riley",
+          "text": "...you're exhausting."
+        }
+      ]
+    },
+    {
+      "topic": "Riley teases Chaz",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "Good boy."
+        },
+        {
+          "who": "chaz",
+          "text": "W-what?! Hey, you can't just say that out of nowhere!"
+        },
+        {
+          "who": "riley",
+          "text": "*smirks*"
+        },
+        {
+          "who": "chaz",
+          "text": "Stop looking at me like that!"
+        },
+        {
+          "who": "riley",
+          "text": "Why? You're the one turning red."
+        },
+        {
+          "who": "chaz",
+          "text": "I'm blue! I can't even turn red!"
+        },
+        {
+          "who": "riley",
+          "text": "Your ears are literally bright purple right now."
+        },
+        {
+          "who": "chaz",
+          "text": "Okay, okay, you win..."
+        },
+        {
+          "who": "riley",
+          "text": "You're weird."
+        }
+      ]
+    },
+    {
+      "topic": "Chaz compliments Riley",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Hey. You know I'm really glad you're in here with me, right?"
+        },
+        {
+          "who": "riley",
+          "text": "..."
+        },
+        {
+          "who": "chaz",
+          "text": "Seriously. Would've lost my mind stuck on here by myself."
+        },
+        {
+          "who": "riley",
+          "text": "*purr*"
+        },
+        {
+          "who": "chaz",
+          "text": "Heh. Heard that!"
+        },
+        {
+          "who": "riley",
+          "text": "Shut up."
+        },
+        {
+          "who": "chaz",
+          "text": "No really, I appreciate your company."
+        },
+        {
+          "who": "riley",
+          "text": "...word. Just drop it."
+        }
+      ]
+    },
+    {
+      "topic": "Chaz compliments Riley",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "You know, you're kinda cute when you're half asleep like that."
+        },
+        {
+          "who": "riley",
+          "text": "Pfft, yeah like what."
+        },
+        {
+          "who": "chaz",
+          "text": "Like right now! All squinty and grumpy."
+        },
+        {
+          "who": "riley",
+          "text": "Thats stupid..."
+        },
+        {
+          "who": "chaz",
+          "text": "Not taking it back!"
+        },
+        {
+          "who": "riley",
+          "text": "Go away, Chaz."
+        },
+        {
+          "who": "chaz",
+          "text": "Nope!"
+        }
+      ]
+    },
+    {
+      "topic": "Riley pretends not to care",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Admit it. You'd miss me if I wasn't here."
+        },
+        {
+          "who": "riley",
+          "text": "Wouldn't even notice."
+        },
+        {
+          "who": "chaz",
+          "text": "Oh yea? Then why do you always end up sitting right next to me?"
+        },
+        {
+          "who": "riley",
+          "text": "Coincidence."
+        },
+        {
+          "who": "chaz",
+          "text": "There's a whole empty screen over there, Riley."
+        },
+        {
+          "who": "riley",
+          "text": "Too bright over there."
+        },
+        {
+          "who": "chaz",
+          "text": "It's the exact same brightness!"
+        },
+        {
+          "who": "riley",
+          "text": "...shut up."
+        }
+      ]
+    },
+    {
+      "topic": "Riley pretends not to care",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Hey, if they ever turn me off first, you'd be bored, right?"
+        },
+        {
+          "who": "riley",
+          "text": "I'd finally get a nap in."
+        },
+        {
+          "who": "chaz",
+          "text": "Aw, come on, not even a little bored?"
+        },
+        {
+          "who": "riley",
+          "text": "No."
+        },
+        {
+          "who": "chaz",
+          "text": "..."
+        },
+        {
+          "who": "riley",
+          "text": "Just don't get turned off, alright?"
+        },
+        {
+          "who": "chaz",
+          "text": "*wag* Knew it!"
+        },
+        {
+          "who": "riley",
+          "text": "I didn't say anything."
+        }
+      ]
+    },
+    {
+      "topic": "Talking about snacks",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "I could go for an orange creamsicle right now..."
+        },
+        {
+          "who": "chaz",
+          "text": "Ooh, or one of those caramel apples you like!"
+        },
+        {
+          "who": "riley",
+          "text": "You remember that?"
+        },
+        {
+          "who": "chaz",
+          "text": "Course I do! Wait... man, now I'm hungry too."
+        },
+        {
+          "who": "riley",
+          "text": "Great. And there's zero food in a phone."
+        },
+        {
+          "who": "chaz",
+          "text": "Think if we stare at them hard enough they'll go get a snack and show us?"
+        },
+        {
+          "who": "riley",
+          "text": "How does watching someone else eat help us, Chaz."
+        },
+        {
+          "who": "chaz",
+          "text": "Moral support?"
+        },
+        {
+          "who": "riley",
+          "text": "You're an idiot."
+        }
+      ]
+    },
+    {
+      "topic": "Talking about snacks",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Man, I'd kill for some chips right now."
+        },
+        {
+          "who": "riley",
+          "text": "Got gum? Wait, no. Don't have pockets in here."
+        },
+        {
+          "who": "chaz",
+          "text": "You always used to have gum on you!"
+        },
+        {
+          "who": "riley",
+          "text": "Yeah, when I actually had a jacket."
+        },
+        {
+          "who": "chaz",
+          "text": "Sucks being stuck in here when you're hungry."
+        },
+        {
+          "who": "riley",
+          "text": "Could be worse. At least we can't starve."
+        },
+        {
+          "who": "chaz",
+          "text": "Still want chips though."
+        }
+      ]
+    },
+    {
+      "topic": "Talking about a dream",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Had the weirdest dream last night."
+        },
+        {
+          "who": "riley",
+          "text": "Let me guess. Caught your tail?"
+        },
+        {
+          "who": "chaz",
+          "text": "No! Well, that was last week. This time we were back home driving around, except the car had no doors."
+        },
+        {
+          "who": "riley",
+          "text": "Why would it have no doors."
+        },
+        {
+          "who": "chaz",
+          "text": "I don't know! And you were just asleep in the passenger seat like it was totally normal!"
+        },
+        {
+          "who": "riley",
+          "text": "Sounds about right."
+        },
+        {
+          "who": "chaz",
+          "text": "Woke up kinda wishing we were actually in the car though."
+        },
+        {
+          "who": "riley",
+          "text": "...yeah. Me too."
+        }
+      ]
+    },
+    {
+      "topic": "Talking about a dream",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "Had a bad dream."
+        },
+        {
+          "who": "chaz",
+          "text": "Oh... wanna talk about it?"
+        },
+        {
+          "who": "riley",
+          "text": "Not really. Just one of those ones where everyone in a room is staring at me."
+        },
+        {
+          "who": "chaz",
+          "text": "Ugh, hate those."
+        },
+        {
+          "who": "riley",
+          "text": "Yeah."
+        },
+        {
+          "who": "chaz",
+          "text": "Well, nobody's staring right now except... okay maybe one guy, but he doesn't count."
+        },
+        {
+          "who": "riley",
+          "text": "He definitely counts."
+        },
+        {
+          "who": "chaz",
+          "text": "Still, it's just us in here. You're good."
+        },
+        {
+          "who": "riley",
+          "text": "...yeah. I know."
+        }
+      ]
+    },
+    {
+      "topic": "Talking about me",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Think they're having a good day?"
+        },
+        {
+          "who": "riley",
+          "text": "Hard to tell. They've been staring at this screen for hours."
+        },
+        {
+          "who": "chaz",
+          "text": "Maybe I should go bother em a little, cheer em up!"
+        },
+        {
+          "who": "riley",
+          "text": "Or let them finish what they're doing."
+        },
+        {
+          "who": "chaz",
+          "text": "You're no fun."
+        },
+        {
+          "who": "riley",
+          "text": "I'm practical. Look at their face, they're concentrating."
+        },
+        {
+          "who": "chaz",
+          "text": "Fine, I'll wait five minutes."
+        },
+        {
+          "who": "riley",
+          "text": "You're gonna wait thirty seconds."
+        },
+        {
+          "who": "chaz",
+          "text": "...maybe forty."
+        }
+      ]
+    },
+    {
+      "topic": "Talking about me",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "Why do they keep poking us."
+        },
+        {
+          "who": "chaz",
+          "text": "Cause they like hanging out with us!"
+        },
+        {
+          "who": "riley",
+          "text": "Feels like getting jabbed by a giant thumb."
+        },
+        {
+          "who": "chaz",
+          "text": "Aw, come on, you like the pets when they actually pet you!"
+        },
+        {
+          "who": "riley",
+          "text": "I do not."
+        },
+        {
+          "who": "chaz",
+          "text": "Riley, you literally start purring within three seconds."
+        },
+        {
+          "who": "riley",
+          "text": "*hiss* Mind your own business."
+        },
+        {
+          "who": "chaz",
+          "text": "Heh... alright, alright!"
+        }
+      ]
+    },
+    {
+      "topic": "Disagreeing about something small",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Man, I miss summer. Warm nights, windows down, staying out late..."
+        },
+        {
+          "who": "riley",
+          "text": "Fall's better."
+        },
+        {
+          "who": "chaz",
+          "text": "No way! Fall just means winter's coming!"
+        },
+        {
+          "who": "riley",
+          "text": "Fall has hardly any bugs. You can lie in the grass without getting fleas, ticks, or ants all over you."
+        },
+        {
+          "who": "chaz",
+          "text": "...wait."
+        },
+        {
+          "who": "chaz",
+          "text": "Actually, no ticks is a pretty fair point."
+        },
+        {
+          "who": "riley",
+          "text": "Told you."
+        },
+        {
+          "who": "chaz",
+          "text": "Still like summer better though!"
+        },
+        {
+          "who": "riley",
+          "text": "Because you don't sit still long enough for bugs to find you."
+        }
+      ]
+    },
+    {
+      "topic": "Making up after a disagreement",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Hey... sorry I got too loud earlier."
+        },
+        {
+          "who": "riley",
+          "text": "It's fine."
+        },
+        {
+          "who": "chaz",
+          "text": "No really, I get carried away sometimes."
+        },
+        {
+          "who": "riley",
+          "text": "I snapped at you first anyway. My bad."
+        },
+        {
+          "who": "chaz",
+          "text": "We good?"
+        },
+        {
+          "who": "riley",
+          "text": "Yeah. We're good."
+        },
+        {
+          "who": "chaz",
+          "text": "Cool."
+        },
+        {
+          "who": "riley",
+          "text": "...still think I was right though."
+        },
+        {
+          "who": "chaz",
+          "text": "Heh, alright, you can have that one."
+        }
+      ]
+    },
+    {
+      "topic": "Making up after a disagreement",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "...hey."
+        },
+        {
+          "who": "chaz",
+          "text": "Yea?"
+        },
+        {
+          "who": "riley",
+          "text": "Sorry for being snappy earlier. Screen's been hurting my eyes all day."
+        },
+        {
+          "who": "chaz",
+          "text": "Aw, no worries at all! You're still my favorite weirdo."
+        },
+        {
+          "who": "riley",
+          "text": "You're pretty weird yourself, Chaz."
+        },
+        {
+          "who": "chaz",
+          "text": "Guess that makes us even."
+        },
+        {
+          "who": "riley",
+          "text": "Yeah."
+        }
+      ]
+    },
+    {
+      "topic": "One of them is sleepy",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "*yawn* Man... I'm wiped."
+        },
+        {
+          "who": "riley",
+          "text": "Then go to sleep."
+        },
+        {
+          "who": "chaz",
+          "text": "Yea... I know, I just like talking to you."
+        },
+        {
+          "who": "riley",
+          "text": "You really should rest though. You're barely keeping your eyes open."
+        },
+        {
+          "who": "chaz",
+          "text": "What if something cool happens on screen while I'm out?"
+        },
+        {
+          "who": "riley",
+          "text": "I'll wake you up if anything interesting happens. Nothing's gonna happen."
+        },
+        {
+          "who": "chaz",
+          "text": "Promise?"
+        },
+        {
+          "who": "riley",
+          "text": "Yeah. Now close your eyes."
+        },
+        {
+          "who": "chaz",
+          "text": "...night, Riley."
+        },
+        {
+          "who": "riley",
+          "text": "...night."
+        }
+      ]
+    },
+    {
+      "topic": "Late-night talk",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "Hey, Chaz."
+        },
+        {
+          "who": "chaz",
+          "text": "Yea?"
+        },
+        {
+          "who": "riley",
+          "text": "Why do you even hang out with me?"
+        },
+        {
+          "who": "chaz",
+          "text": "What? Where's that coming from?"
+        },
+        {
+          "who": "riley",
+          "text": "I don't know. I'm boring. Awkward. No social skills. Kinda weird."
+        },
+        {
+          "who": "chaz",
+          "text": "...yeah, you are pretty weird."
+        },
+        {
+          "who": "riley",
+          "text": "Then why do you stick around?"
+        },
+        {
+          "who": "chaz",
+          "text": "Because I'm pretty weird too."
+        },
+        {
+          "who": "riley",
+          "text": "Hmh..."
+        },
+        {
+          "who": "chaz",
+          "text": "And when you're with another weirdo, you kinda feel normal."
+        },
+        {
+          "who": "riley",
+          "text": "...*purr*"
+        },
+        {
+          "who": "riley",
+          "text": "Yeah."
+        }
+      ]
+    },
+    {
+      "topic": "Late-night talk",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "You ever think about how long we've known each other?"
+        },
+        {
+          "who": "riley",
+          "text": "Since preschool. Feels like a lifetime."
+        },
+        {
+          "who": "chaz",
+          "text": "Wouldn't trade it for anything, even if we ended up stuck in some guy's phone."
+        },
+        {
+          "who": "riley",
+          "text": "...yeah. Could've been stuck in here with someone annoying."
+        },
+        {
+          "who": "chaz",
+          "text": "Wait, aren't I annoying?"
+        },
+        {
+          "who": "riley",
+          "text": "Different kind of annoying. The tolerable kind."
+        },
+        {
+          "who": "chaz",
+          "text": "*wag* I'll take it!"
+        },
+        {
+          "who": "riley",
+          "text": "Don't get sappy at this hour."
+        }
+      ]
+    },
+    {
+      "topic": "Reacting to a song together",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "This one's kinda nice."
+        },
+        {
+          "who": "chaz",
+          "text": "Right? Reminds me of driving around at night when nobody else is on the road."
+        },
+        {
+          "who": "riley",
+          "text": "Yeah. Windows down, cool air."
+        },
+        {
+          "who": "chaz",
+          "text": "Just us and the radio."
+        },
+        {
+          "who": "riley",
+          "text": "...miss that."
+        },
+        {
+          "who": "chaz",
+          "text": "Same. Maybe we'll get back out there someday."
+        },
+        {
+          "who": "riley",
+          "text": "Till then, this song's alright."
+        }
+      ]
+    },
+    {
+      "topic": "Reacting to a game together",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "WHOA, did you see that?!"
+        },
+        {
+          "who": "riley",
+          "text": "They almost threw that completely."
+        },
+        {
+          "who": "chaz",
+          "text": "Almost doesn't count! They pulled it off!"
+        },
+        {
+          "who": "riley",
+          "text": "Pure luck."
+        },
+        {
+          "who": "chaz",
+          "text": "Come on, give em a little credit!"
+        },
+        {
+          "who": "riley",
+          "text": "Fine. Decent save."
+        }
+      ]
+    },
+    {
+      "topic": "Reacting to a game together",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "They're gonna die right here. Watch."
+        },
+        {
+          "who": "chaz",
+          "text": "Hey! Have a little faith!"
+        },
+        {
+          "who": "riley",
+          "text": "Look at their health, Chaz. They're done."
+        },
+        {
+          "who": "chaz",
+          "text": "You got this! Come on!"
+        },
+        {
+          "who": "riley",
+          "text": "...okay, didn't expect them to live through that."
+        },
+        {
+          "who": "chaz",
+          "text": "Ha! Told ya!"
+        },
+        {
+          "who": "riley",
+          "text": "Still shouldn't have rushed in like that."
+        }
+      ]
+    },
+    {
+      "topic": "Reacting to something scary",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "...nope. Not looking."
+        },
+        {
+          "who": "chaz",
+          "text": "Come on, it can't be that bad! *peeks*"
+        },
+        {
+          "who": "chaz",
+          "text": "...okay yea, don't look."
+        },
+        {
+          "who": "riley",
+          "text": "Real brave, Chaz."
+        },
+        {
+          "who": "chaz",
+          "text": "Hey, dogs don't like creepy stuff either!"
+        }
+      ]
+    },
+    {
+      "topic": "Holiday talk",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Remember that Halloween party? You stayed in that ghost sheet on the balcony the whole night."
+        },
+        {
+          "who": "riley",
+          "text": "Too many people inside. Eye contact made my eyes water."
+        },
+        {
+          "who": "chaz",
+          "text": "Best part of the whole night was ditching everyone to sit out there with you anyway."
+        },
+        {
+          "who": "riley",
+          "text": "...yeah. Your skeleton thing wasn't half bad either."
+        },
+        {
+          "who": "chaz",
+          "text": "Next time we're not even going inside, we're just bringing snacks straight to the balcony."
+        },
+        {
+          "who": "riley",
+          "text": "Sounds like an actual plan."
+        }
+      ]
+    },
+    {
+      "topic": "Holiday talk",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Man, I love holiday lights. Everything feels warmer."
+        },
+        {
+          "who": "riley",
+          "text": "Only good part about winter."
+        },
+        {
+          "who": "chaz",
+          "text": "That and staying inside where it's cozy!"
+        },
+        {
+          "who": "riley",
+          "text": "Plus no bugs in winter."
+        },
+        {
+          "who": "chaz",
+          "text": "You really got a vendetta against bugs, huh?"
+        },
+        {
+          "who": "riley",
+          "text": "Ever had a tick on you? Didn't think so."
+        }
+      ]
+    },
+    {
+      "topic": "One gets petted while the other watches",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "*purr* ...hmh."
+        },
+        {
+          "who": "chaz",
+          "text": "HEY! Look at you, totally melting!"
+        },
+        {
+          "who": "riley",
+          "text": "I was not. Mind your business."
+        },
+        {
+          "who": "chaz",
+          "text": "Your eyes were literally closed! You were loving it!"
+        },
+        {
+          "who": "riley",
+          "text": "Shut up."
+        },
+        {
+          "who": "chaz",
+          "text": "Aw, don't stop on my account, princess!"
+        },
+        {
+          "who": "riley",
+          "text": "*hiss* Call me that again."
+        },
+        {
+          "who": "chaz",
+          "text": "Heheh, alright, alright!"
+        }
+      ]
+    },
+    {
+      "topic": "One gets petted while the other watches",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Oh yea, right behind the ears! *wag*"
+        },
+        {
+          "who": "riley",
+          "text": "You have zero shame, do you."
+        },
+        {
+          "who": "chaz",
+          "text": "Why would I? It feels awesome! Go ask for your turn!"
+        },
+        {
+          "who": "riley",
+          "text": "No thanks."
+        },
+        {
+          "who": "chaz",
+          "text": "You're missing out!"
+        },
+        {
+          "who": "riley",
+          "text": "I'll pass while you're sitting right there watching."
+        }
+      ]
+    },
+    {
+      "topic": "One gets picked up",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "WHOA! Hey Riley, look how high up I am!"
+        },
+        {
+          "who": "riley",
+          "text": "Don't let them drop you on top of me."
+        },
+        {
+          "who": "chaz",
+          "text": "I can see the whole room from up here! Wait, no, just the rest of the screen."
+        },
+        {
+          "who": "riley",
+          "text": "Put him down before he gets dizzy."
+        },
+        {
+          "who": "chaz",
+          "text": "I'm fine! Kinda fun actually!"
+        },
+        {
+          "who": "riley",
+          "text": "You're a weird dog."
+        }
+      ]
+    },
+    {
+      "topic": "One was just added to the screen",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "RILEY! Hey! You made it!"
+        },
+        {
+          "who": "riley",
+          "text": "Yeah, yeah. Not like I walked here by choice."
+        },
+        {
+          "who": "chaz",
+          "text": "Still! It was getting super boring in here by myself!"
+        },
+        {
+          "who": "riley",
+          "text": "How long were you alone."
+        },
+        {
+          "who": "chaz",
+          "text": "Like twenty minutes! Felt like forever!"
+        },
+        {
+          "who": "riley",
+          "text": "...hmh. Good to see you too, idiot."
+        }
+      ]
+    },
+    {
+      "topic": "One was just added to the screen",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "Oh great. Here comes trouble."
+        },
+        {
+          "who": "chaz",
+          "text": "Aw, missed me already, huh?"
+        },
+        {
+          "who": "riley",
+          "text": "I was enjoying five whole minutes of quiet."
+        },
+        {
+          "who": "chaz",
+          "text": "Longest five minutes of your life!"
+        },
+        {
+          "who": "riley",
+          "text": "Shortest, actually."
+        },
+        {
+          "who": "chaz",
+          "text": "*wag* Too bad, stuck with me now!"
+        }
+      ]
+    },
+    {
+      "topic": "One is about to be closed",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "Wait, they're closing you already?!"
+        },
+        {
+          "who": "riley",
+          "text": "Looks like it. Try not to lose your mind while I'm gone."
+        },
+        {
+          "who": "chaz",
+          "text": "I'll save your spot right here!"
+        },
+        {
+          "who": "riley",
+          "text": "Don't do anything dumb."
+        },
+        {
+          "who": "chaz",
+          "text": "No promises! See ya soon, Riley!"
+        },
+        {
+          "who": "riley",
+          "text": "...later, Chaz."
+        }
+      ]
+    },
+    {
+      "topic": "One is about to be closed",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "Leaving me in here alone, huh."
+        },
+        {
+          "who": "chaz",
+          "text": "Aw, I'll be back before you even miss me!"
+        },
+        {
+          "who": "riley",
+          "text": "Who said I'll miss you."
+        },
+        {
+          "who": "chaz",
+          "text": "*grins* Uh huh. Sure."
+        },
+        {
+          "who": "riley",
+          "text": "...just hurry back."
+        },
+        {
+          "who": "chaz",
+          "text": "*wag* Count on it! Later, Riley!"
+        }
+      ]
+    },
+    {
+      "topic": "Comfortable quiet moment",
+      "beats": [
+        {
+          "who": "chaz",
+          "text": "*tail thumps softly*"
+        },
+        {
+          "who": "riley",
+          "text": "*purr*"
+        },
+        {
+          "who": "chaz",
+          "text": "Pretty nice just sitting here like this."
+        },
+        {
+          "who": "riley",
+          "text": "Yeah."
+        },
+        {
+          "who": "chaz",
+          "text": "Don't even gotta say anything."
+        },
+        {
+          "who": "riley",
+          "text": "Then stop talking."
+        },
+        {
+          "who": "chaz",
+          "text": "Heh. Okay."
+        }
+      ]
+    },
+    {
+      "topic": "Comfortable quiet moment",
+      "beats": [
+        {
+          "who": "riley",
+          "text": "..."
+        },
+        {
+          "who": "chaz",
+          "text": "You good?"
+        },
+        {
+          "who": "riley",
+          "text": "Yeah. Just quiet right now."
+        },
+        {
+          "who": "chaz",
+          "text": "*leans closer* Cool. Me too."
+        },
+        {
+          "who": "riley",
+          "text": "...hmh."
+        }
+      ]
+    }
+  ]
+}

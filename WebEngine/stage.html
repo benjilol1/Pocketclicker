@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>PocketClicker Stage</title>
+<style>
+  * { box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; touch-action: none;
+    background: #0d0f16;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  #bg-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  #stage { position: fixed; inset: 0; overflow: hidden; z-index: 2; }
+  #fx-layer { position: fixed; inset: 0; overflow: hidden; z-index: 60; pointer-events: none; }
+  .pet-frame {
+    position: absolute; left: 0; top: 0;
+    border: 0; background: transparent;
+    pointer-events: none;
+    will-change: transform;
+  }
+  #touch-router {
+    position: fixed; inset: 0; z-index: 100;
+    touch-action: none;
+    background: transparent;
+  }
+  .prop-float {
+    position: absolute;
+    font-size: 38px;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+  }
+  .laser-dot {
+    position: absolute;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ff3b5c 45%, rgba(255,30,60,0) 75%);
+    box-shadow: 0 0 18px 6px rgba(255,40,70,0.85);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div id="stage"></div>
+  <div id="fx-layer"></div>
+  <div id="touch-router"></div>
+
+<script>
+"use strict";
+(function () {
+  const stage = document.getElementById("stage");
+  const router = document.getElementById("touch-router");
+  const fxLayer = document.getElementById("fx-layer");
+  const bgCanvas = document.getElementById("bg-canvas");
+  const bgCtx = bgCanvas.getContext("2d");
+
+  let interactionMode = "drag"; // "drag" | "pet"
+  let petScaleSize = 186;
+  let currentBackdrop = "fireflies"; // "slate" | "oled" | "fireflies" | "drive" | "rain"
+  let zTop = 10;
+  let activePointer = null;
+  let liveCursor = { x: 0, y: 0 };
+
+  const pets = new Map();
+  let bank = null;
+  const lastPicked = new Map();
+
+  const clickStreak = new Map();
+  const petSession = new Map();
+  const dragSession = new Map();
+  let banterRunToken = 0;
+  let idleBanterTimer = null;
+
+  // Beat-reactive state (drives BUG Clicker's actual built-in RV.beat & reactor.beat!)
+  let beatTimer = null;
+  let beatBpm = 0;
+
+  // =========================================================================
+  // Animated Lore Backdrops Canvas
+  // =========================================================================
+  let bgW = 1, bgH = 1;
+  const stars = Array.from({ length: 55 }, (_, i) => ({
+    x: (i * 173.3) % 1, y: ((i * 97.7) % 0.62), r: 0.9 + (i % 3) * 0.6, ph: i * 1.3
+  }));
+  const fireflies = Array.from({ length: 24 }, (_, i) => ({
+    x: (i * 0.217 + 0.05) % 0.9 + 0.05,
+    y: 0.36 + ((i * 0.313) % 0.52),
+    rx: 14 + (i % 5) * 9, ry: 10 + (i % 4) * 7,
+    sp: 0.35 + (i % 6) * 0.12, ph: i * 1.9, r: 2.5 + (i % 3) * 1.3
+  }));
+  const raindrops = Array.from({ length: 65 }, (_, i) => ({
+    x: (i * 0.137) % 1, y: (i * 0.293) % 1, len: 14 + (i % 4) * 7, sp: 0.65 + (i % 5) * 0.18
+  }));
+  const streetlights = Array.from({ length: 5 }, (_, i) => ({ x: i * 0.24 }));
+
+  function resizeBg() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    bgW = window.innerWidth;
+    bgH = window.innerHeight;
+    bgCanvas.width = Math.max(1, Math.round(bgW * dpr));
+    bgCanvas.height = Math.max(1, Math.round(bgH * dpr));
+    bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeBg();
+  window.addEventListener("resize", resizeBg);
+
+  let lastBgT = performance.now();
+  function drawBackdrop(now) {
+    const dt = Math.min(0.05, (now - lastBgT) / 1000);
+    lastBgT = now;
+    const t = now / 1000;
+
+    if (currentBackdrop === "oled") {
+      bgCtx.fillStyle = "#000000";
+      bgCtx.fillRect(0, 0, bgW, bgH);
+    } else if (currentBackdrop === "slate") {
+      const g = bgCtx.createRadialGradient(bgW * 0.5, bgH * 0.35, 20, bgW * 0.5, bgH * 0.45, Math.max(bgW, bgH) * 0.78);
+      g.addColorStop(0, "#232738");
+      g.addColorStop(0.65, "#141722");
+      g.addColorStop(1, "#0d0f16");
+      bgCtx.fillStyle = g;
+      bgCtx.fillRect(0, 0, bgW, bgH);
+    } else if (currentBackdrop === "fireflies") {
+      const g = bgCtx.createLinearGradient(0, 0, 0, bgH);
+      g.addColorStop(0, "#0e1222");
+      g.addColorStop(0.66, "#1b1e38");
+      g.addColorStop(1, "#111b20");
+      bgCtx.fillStyle = g;
+      bgCtx.fillRect(0, 0, bgW, bgH);
+
+      // Twinkling stars
+      for (const s of stars) {
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.4 + s.ph));
+        bgCtx.fillStyle = "rgba(232,238,255," + a.toFixed(2) + ")";
+        bgCtx.beginPath();
+        bgCtx.arc(s.x * bgW, s.y * bgH, s.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+
+      // Soft rolling autumn grass hill
+      bgCtx.fillStyle = "#0b1216";
+      bgCtx.beginPath();
+      bgCtx.moveTo(0, bgH);
+      for (let x = 0; x <= bgW + 24; x += 24) {
+        const y = bgH * 0.76 + Math.sin(x / 115) * 14 + Math.cos(x / 55) * 6;
+        bgCtx.lineTo(x, y);
+      }
+      bgCtx.lineTo(bgW, bgH);
+      bgCtx.closePath();
+      bgCtx.fill();
+
+      // Glowing golden fireflies
+      for (const ff of fireflies) {
+        const fx = ff.x * bgW + Math.cos(t * ff.sp + ff.ph) * ff.rx;
+        const fy = ff.y * bgH + Math.sin(t * ff.sp * 1.3 + ff.ph) * ff.ry;
+        const glow = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.1 + ff.ph));
+        const rad = ff.r * 3.4;
+        const rg = bgCtx.createRadialGradient(fx, fy, 0.5, fx, fy, rad);
+        rg.addColorStop(0, "rgba(255,250,210," + (0.95 * glow).toFixed(2) + ")");
+        rg.addColorStop(0.35, "rgba(250,218,125," + (0.45 * glow).toFixed(2) + ")");
+        rg.addColorStop(1, "rgba(246,200,90,0)");
+        bgCtx.fillStyle = rg;
+        bgCtx.beginPath();
+        bgCtx.arc(fx, fy, rad, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+    } else if (currentBackdrop === "drive") {
+      // Late-night car drive: deep midnight sky + passing warm orange highway streetlights!
+      const g = bgCtx.createLinearGradient(0, 0, 0, bgH);
+      g.addColorStop(0, "#090b16");
+      g.addColorStop(0.55, "#15172b");
+      g.addColorStop(0.75, "#1a1726");
+      g.addColorStop(1, "#0b0c12");
+      bgCtx.fillStyle = g;
+      bgCtx.fillRect(0, 0, bgW, bgH);
+
+      for (const s of stars) {
+        const a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.1 + s.ph));
+        bgCtx.fillStyle = "rgba(225,232,255," + a.toFixed(2) + ")";
+        bgCtx.beginPath();
+        bgCtx.arc(((s.x - t * 0.004) % 1 + 1) % 1 * bgW, s.y * bgH * 0.85, s.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+
+      // Distant city horizon glow
+      const hg = bgCtx.createLinearGradient(0, bgH * 0.58, 0, bgH * 0.78);
+      hg.addColorStop(0, "rgba(235,165,95,0)");
+      hg.addColorStop(1, "rgba(235,155,80,0.14)");
+      bgCtx.fillStyle = hg;
+      bgCtx.fillRect(0, bgH * 0.58, bgW, bgH * 0.20);
+
+      // Passing warm highway streetlights
+      for (const sl of streetlights) {
+        sl.x -= dt * 0.32;
+        if (sl.x < -0.18) sl.x = 1.18;
+        const lx = sl.x * bgW;
+        const ly = bgH * 0.36;
+        // Pole
+        bgCtx.fillStyle = "rgba(20,22,34,0.85)";
+        bgCtx.fillRect(lx - 2, ly, 4, bgH * 0.45);
+        // Warm sodium lamp bloom
+        const lg = bgCtx.createRadialGradient(lx, ly, 2, lx, ly, 95);
+        lg.addColorStop(0, "rgba(255,222,155,0.88)");
+        lg.addColorStop(0.28, "rgba(255,176,88,0.34)");
+        lg.addColorStop(1, "rgba(255,160,70,0)");
+        bgCtx.fillStyle = lg;
+        bgCtx.beginPath();
+        bgCtx.arc(lx, ly, 95, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+
+      // Subtle car window sill / dashboard ledge
+      bgCtx.fillStyle = "#0a0c12";
+      bgCtx.fillRect(0, bgH * 0.76, bgW, bgH * 0.24);
+      bgCtx.fillStyle = "rgba(255,195,120,0.08)";
+      bgCtx.fillRect(0, bgH * 0.76, bgW, 2);
+    } else if (currentBackdrop === "rain") {
+      // Rainy bedroom window
+      const g = bgCtx.createLinearGradient(0, 0, 0, bgH);
+      g.addColorStop(0, "#0f1726");
+      g.addColorStop(0.65, "#19263a");
+      g.addColorStop(1, "#0d131f");
+      bgCtx.fillStyle = g;
+      bgCtx.fillRect(0, 0, bgW, bgH);
+
+      bgCtx.strokeStyle = "rgba(170,210,255,0.24)";
+      bgCtx.lineWidth = 1.3;
+      bgCtx.beginPath();
+      for (const r of raindrops) {
+        r.y += dt * r.sp;
+        r.x -= dt * r.sp * 0.14;
+        if (r.y > 1.05) { r.y = -0.05; r.x = (r.x + 0.37) % 1; }
+        if (r.x < -0.05) r.x += 1.1;
+        const rx = r.x * bgW, ry = r.y * bgH;
+        bgCtx.moveTo(rx, ry);
+        bgCtx.lineTo(rx - r.len * 0.22, ry + r.len);
+      }
+      bgCtx.stroke();
+
+      // Subtle window pane mullions
+      bgCtx.fillStyle = "rgba(8,12,20,0.42)";
+      bgCtx.fillRect(bgW * 0.5 - 3, 0, 6, bgH);
+      bgCtx.fillRect(0, bgH * 0.44, bgW, 6);
+    }
+    requestAnimationFrame(drawBackdrop);
+  }
+  requestAnimationFrame(drawBackdrop);
+
+  // =========================================================================
+  // Host-to-Swift Bridge + Dialogue Helpers
+  // =========================================================================
+  function postToSwift(payload) {
+    try {
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pocketSync) {
+        window.webkit.messageHandlers.pocketSync.postMessage(payload);
+      }
+    } catch (e) {}
+  }
+
+  function pickNonRepeating(key, arr) {
+    if (!Array.isArray(arr) || !arr.length) return "";
+    if (arr.length === 1) return arr[0];
+    const prev = lastPicked.get(key);
+    let chosen = arr[Math.floor(Math.random() * arr.length)];
+    for (let i = 0; i < 4 && chosen === prev; i++) {
+      chosen = arr[Math.floor(Math.random() * arr.length)];
+    }
+    lastPicked.set(key, chosen);
+    return chosen;
+  }
+
+  function detectSoundCue(charId, text) {
+    const low = String(text || "").toLowerCase();
+    if (charId === "chaz") {
+      if (low.includes("gawrr") || low.includes("bite") || low.includes("grumpy")) return "growl";
+      if (low.includes("*pant*")) return "pant";
+      if (low.includes("*wag*") || low.includes("that's the spot") || low.includes("more!") || low.includes("whines")) return "bark";
+      return null;
+    } else if (charId === "riley") {
+      if (low.includes("*hiss*") || low.includes("scratch") || low.includes("bite")) return "hiss";
+      if (low.includes("*yawn*")) return "yawn";
+      if (low.includes("kinda nice") || low.includes("don't stop yet") || low.includes("actually decent")) return "longPurr";
+      if (low.includes("*purr*") || low.includes("hmhmm") || low.includes("not a dog") || low.includes("what are you doing")) return "purr";
+      return null;
+    }
+    return null;
+  }
+
+  function speakOnPet(p, text, ms) {
+    if (!p || !text || !p.iframe || !p.iframe.contentWindow) return;
+    try {
+      if (typeof p.iframe.contentWindow.sayText === "function") {
+        p.iframe.contentWindow.sayText(text, ms || 3400);
+      }
+    } catch (e) {}
+    const cue = detectSoundCue(p.charId, text);
+    if (cue) postToSwift({ type: "sound", charId: p.charId, cue: cue });
+  }
+
+  function getPetByCharId(charId) {
+    for (const p of pets.values()) {
+      if (p.charId === charId) return p;
+    }
+    return null;
+  }
+
+  function pulseHappyOnPet(p) {
+    if (!p || !p.iframe || !p.iframe.contentWindow) return;
+    try {
+      const cw = p.iframe.contentWindow;
+      const cd = p.iframe.contentDocument;
+      if (cd && cd.body) {
+        cd.body.classList.add("petting4");
+        setTimeout(() => cd.body.classList.remove("petting4"), 1500);
+      }
+      if (cw.__emitFromHost) {
+        cw.__emitFromHost("react", { kind: "beat", strength: 0.9, interval: 420 });
+      }
+    } catch (e) {}
+  }
+
+  function contextualGreetingPool(charId) {
+    if (!bank || !bank[charId]) return [];
+    const b = bank[charId];
+    const now = new Date();
+    const hr = now.getHours(), mon = now.getMonth() + 1, day = now.getDate(), dow = now.getDay();
+    let pool = [].concat(b.appStart || []);
+    if (hr >= 2 && hr < 5) pool = pool.concat(b.time3AM || []);
+    else if (hr >= 5 && hr < 8) pool = pool.concat(b.timeEarlyMorning || []);
+    else if (hr >= 8 && hr < 12) pool = pool.concat(b.timeMorning || []);
+    else if (hr >= 12 && hr < 14) pool = pool.concat(b.timeLunch || []);
+    else if (hr >= 14 && hr < 18) pool = pool.concat(b.timeAfternoon || []);
+    else if (hr >= 18 && hr < 22) pool = pool.concat(b.timeEvening || []);
+    else pool = pool.concat(b.timeLateNight || []);
+    if (dow === 1) pool = pool.concat(b.dayMonday || []);
+    if (dow === 5) pool = pool.concat(b.dayFriday || []);
+    if (dow === 0 || dow === 6) pool = pool.concat(b.dayWeekend || []);
+    if (mon === 10 && day >= 25) pool = pool.concat(b.holidayHalloween || []);
+    if (mon === 12 && day >= 20 && day <= 26) pool = pool.concat(b.holidayChristmas || []);
+    if ((mon === 12 && day === 31) || (mon === 1 && day <= 2)) pool = pool.concat(b.holidayNewYear || []);
+    if (mon === 2 && day === 14) pool = pool.concat(b.holidayValentine || []);
+    return pool;
+  }
+
+  function calcGeom(size) {
+    const s = Math.max(100, Math.min(300, Math.round(size)));
+    const side = Math.max(115, Math.round(0.65 * s));
+    const bubbleZone = Math.max(185, Math.round(1.05 * s));
+    const bottom = 70;
+    return { size: s, side: side, bubbleZone: bubbleZone, bottom: bottom, width: s + 2 * side, height: s + bubbleZone + bottom };
+  }
+
+  function areaForPet(p) {
+    return {
+      left: Math.max(0, 8 - p.x),
+      top: Math.max(0, 82 - p.y),
+      right: Math.min(p.geom.width, window.innerWidth - 8 - p.x),
+      bottom: Math.min(p.geom.height, window.innerHeight - 132 - p.y)
+    };
+  }
+
+  function placePet(p, x, y) {
+    const cx = Math.max(40, Math.min(window.innerWidth - 40, x + p.geom.width / 2));
+    const cy = Math.max(110, Math.min(window.innerHeight - 138, y + p.geom.bubbleZone + p.geom.size * 0.5));
+    p.x = Math.round(cx - p.geom.width / 2);
+    p.y = Math.round(cy - p.geom.bubbleZone - p.geom.size * 0.5);
+    p.iframe.style.transform = "translate3d(" + p.x + "px," + p.y + "px,0)";
+  }
+
+  function sendArea(p) {
+    if (p.iframe && p.iframe.contentWindow && p.iframe.contentWindow.__emitFromHost) {
+      p.iframe.contentWindow.__emitFromHost("area", areaForPet(p));
+    }
+  }
+
+  async function loadCharacterPayload(charId) {
+    const base = "pocketclicker://app/characters/" + encodeURIComponent(charId) + "/";
+    const res = await fetch(base + "character.json");
+    if (!res.ok) throw new Error("Missing character.json for " + charId);
+    const ch = await res.json();
+    ch.id = charId;
+    const slotNames = [
+      "back1","back2","head1","head2","head3","head4","head5",
+      "body","body2","side1","side2","ex1","ex1p","ex2","ex2p","ex3","ex3p","ex4","ex4p",
+      "bbTL","bbTR","bbBL","bbBR","bbSkin","petImg1","petImg2","petImg3"
+    ];
+    for (const slot of slotNames) {
+      if (ch[slot] && typeof ch[slot] === "string" && !ch[slot].startsWith("data:")) {
+        ch[slot + "Url"] = base + ch[slot];
+      }
+    }
+    ch.head1EdgeUrl = ch.head1Url || "";
+    if (Array.isArray(ch.rig)) {
+      ch.rig = ch.rig.map(part => (part && part.img && !part.img.startsWith("data:")) ? Object.assign({}, part, { url: base + part.img }) : part);
+    }
+    if (ch.soundFile) ch.soundUrl = base + ch.soundFile;
+    if (!ch.idleMs || ch.idleMs < 1000) ch.idleMs = charId === "chaz" ? 18000 : 23000;
+    return ch;
+  }
+
+  window.__pocketHost = {
+    ready: async (id) => {
+      const p = pets.get(id);
+      if (!p) return null;
+      return {
+        pet: { id: id, charId: p.charId, size: p.geom.size, flip: !!p.flip, lock: false, mute: true, clickThrough: true },
+        char: p.charData, geom: p.geom, lift: 0, area: areaForPet(p),
+        prefs: { ui: { bubbleTheme: "light", lite: false, reduceMotion: false, menuStyle: "none" } }
+      };
+    },
+    sendMask: (id, mask) => { const p = pets.get(id); if (p) p.mask = mask; },
+    vis: (id, v) => { const p = pets.get(id); if (p) p.vis = v; },
+    loaded: (id) => { const p = pets.get(id); if (p) sendArea(p); },
+    dragStart: async (id) => {
+      const p = pets.get(id);
+      if (!p) return false;
+      p.dragFrom = { wx: p.x, wy: p.y, cx: liveCursor.x, cy: liveCursor.y };
+      dragSession.set(id, { startedAt: Date.now(), moved: false, holdTimer: null });
+      return true;
+    },
+    dragMove: (id) => {
+      const p = pets.get(id);
+      if (!p || !p.dragFrom) return;
+      placePet(p, p.dragFrom.wx + (liveCursor.x - p.dragFrom.cx), p.dragFrom.wy + (liveCursor.y - p.dragFrom.cy));
+      const ds = dragSession.get(id);
+      if (ds && !ds.moved) {
+        ds.moved = true;
+        banterRunToken++;
+        if (bank && bank[p.charId] && bank[p.charId].dragStart) {
+          const line = pickNonRepeating(p.charId + ":dragStart", bank[p.charId].dragStart);
+          if (line) speakOnPet(p, line, 2400);
+        }
+        ds.holdTimer = setTimeout(() => {
+          const cur = dragSession.get(id);
+          if (cur && cur.moved && p.dragFrom && bank && bank[p.charId] && bank[p.charId].dragHold) {
+            const line = pickNonRepeating(p.charId + ":dragHold", bank[p.charId].dragHold);
+            if (line) speakOnPet(p, line, 2600);
+          }
+        }, 2500);
+      }
+    },
+    dragEnd: (id) => {
+      const p = pets.get(id);
+      if (!p) return;
+      const ds = dragSession.get(id);
+      if (ds && ds.holdTimer) clearTimeout(ds.holdTimer);
+      const wasDragged = !!(ds && ds.moved);
+      dragSession.delete(id);
+      p.dragFrom = null;
+      sendArea(p);
+      if (wasDragged && bank && bank[p.charId]) {
+        const cx = p.x + p.geom.width / 2;
+        const nearCorner = cx < 78 || cx > window.innerWidth - 78;
+        const pool = nearCorner && bank[p.charId].moveCorner.length ? bank[p.charId].moveCorner : bank[p.charId].dragDrop;
+        const line = pickNonRepeating(p.charId + ":drop", pool);
+        if (line) setTimeout(() => speakOnPet(p, line, 2600), 220);
+      }
+    },
+    clicked: (id) => {
+      const p = pets.get(id);
+      postToSwift({ type: "clicked", id: id, charId: p ? p.charId : id });
+    },
+    pressed: (id) => {
+      const p = pets.get(id);
+      if (!p) return;
+      banterRunToken++;
+      postToSwift({ type: "pressed", id: id, charId: p.charId });
+      postToSwift({ type: "sound", charId: p.charId, cue: "click" });
+      const now = Date.now();
+      const st = clickStreak.get(id) || { count: 0, lastAt: 0 };
+      st.count = (now - st.lastAt < 2600) ? (st.count + 1) : 1;
+      st.lastAt = now;
+      clickStreak.set(id, st);
+      if (bank && bank[p.charId]) {
+        const b = bank[p.charId];
+        const pool = st.count >= 4 ? b.clickSpam : (st.count >= 2 ? b.clickAgain : b.clickOnce);
+        const line = pickNonRepeating(p.charId + ":clk:" + Math.min(st.count, 4), pool);
+        if (line) setTimeout(() => { if (!p.dragFrom) speakOnPet(p, line, 2800); }, 30);
+      }
+    },
+    avoid: async (id) => {
+      const now = Date.now();
+      const hard = [];
+      const me = pets.get(id);
+      if (!me) return { hard: [], soft: [] };
+      for (const [otherId, o] of pets) {
+        if (otherId === id || !o.bubble || o.bubble.until < now) continue;
+        hard.push({ l: o.bubble.l - me.x, t: o.bubble.t - me.y, r: o.bubble.r - me.x, b: o.bubble.b - me.y });
+      }
+      return { hard: hard, soft: [] };
+    },
+    bubbleShown: (id, rect, ms, text) => {
+      const p = pets.get(id);
+      if (!p) return;
+      p.bubble = { l: p.x + rect.l, t: p.y + rect.t, r: p.x + rect.r, b: p.y + rect.b, until: Date.now() + Math.max(500, Number(ms) || 3000) };
+      if (text && text.trim()) {
+        const cue = detectSoundCue(p.charId, text.trim());
+        if (cue) postToSwift({ type: "sound", charId: p.charId, cue: cue });
+        postToSwift({ type: "bubble", id: id, charId: p.charId, speakerName: p.charData.name || id, text: text.trim() });
+      }
+    },
+    bubbleHidden: (id) => { const p = pets.get(id); if (p) p.bubble = null; },
+    soundDataUrl: async () => ""
+  };
+
+  async function spawnPet(slotId, charId, normX, normY) {
+    const charData = await loadCharacterPayload(charId);
+    const geom = calcGeom(petScaleSize);
+    const iframe = document.createElement("iframe");
+    iframe.className = "pet-frame";
+    iframe.width = geom.width;
+    iframe.height = geom.height;
+    iframe.style.width = geom.width + "px";
+    iframe.style.height = geom.height + "px";
+    iframe.style.zIndex = String(++zTop);
+    iframe.src = "pocketclicker://app/src/pet/pet.html?id=" + encodeURIComponent(slotId);
+    stage.appendChild(iframe);
+
+    const p = { id: slotId, charId: charId, charData: charData, iframe: iframe, x: 0, y: 0, geom: geom, mask: null, vis: null, bubble: null, dragFrom: null, z: zTop, flip: false };
+    placePet(p, window.innerWidth * normX - geom.width / 2, window.innerHeight * normY - geom.bubbleZone - geom.size * 0.5);
+    pets.set(slotId, p);
+  }
+
+  function hitTestPet(clientX, clientY) {
+    const ordered = [...pets.values()].sort((a, b) => b.z - a.z);
+    for (const p of ordered) {
+      const lx = clientX - p.x, ly = clientY - p.y;
+      if (lx < 0 || ly < 0 || lx >= p.geom.width || ly >= p.geom.height) continue;
+      if (p.mask && p.mask.bits && p.mask.gw && p.mask.gh) {
+        const gx = Math.min(p.mask.gw - 1, Math.max(0, Math.floor((lx / p.geom.width) * p.mask.gw)));
+        const gy = Math.min(p.mask.gh - 1, Math.max(0, Math.floor((ly / p.geom.height) * p.mask.gh)));
+        if (p.mask.bits[gy * p.mask.gw + gx] === 1) return p;
+      }
+      const sx = p.geom.side, sy = p.geom.bubbleZone;
+      if (lx >= sx && lx <= sx + p.geom.size && ly >= sy && ly <= sy + p.geom.size) return p;
+    }
+    return null;
+  }
+
+  function dispatchToPet(p, type, e, isDown) {
+    if (!p || !p.iframe || !p.iframe.contentDocument) return;
+    const stack = p.iframe.contentDocument.getElementById("stack");
+    if (!stack) return;
+    stack.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, cancelable: true, pointerId: e.pointerId || 1, pointerType: "touch", isPrimary: true,
+      button: 0, buttons: isDown ? 1 : 0,
+      clientX: e.clientX - p.x, clientY: e.clientY - p.y, screenX: e.clientX, screenY: e.clientY
+    }));
+  }
+
+  router.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    liveCursor = { x: e.clientX, y: e.clientY };
+    const hit = hitTestPet(e.clientX, e.clientY);
+    if (!hit) return;
+    hit.z = ++zTop;
+    hit.iframe.style.zIndex = String(hit.z);
+    try { router.setPointerCapture(e.pointerId); } catch (err) {}
+    activePointer = { pointerId: e.pointerId, pet: hit, mode: interactionMode };
+    if (interactionMode === "pet") {
+      banterRunToken++;
+      petSession.set(hit.id, { startedAt: Date.now(), saidGentle: false, saidLong: false });
+      dispatchToPet(hit, "pointermove", e, false);
+    } else {
+      dispatchToPet(hit, "pointerdown", e, true);
+    }
+  });
+
+  router.addEventListener("pointermove", (e) => {
+    if (!activePointer || e.pointerId !== activePointer.pointerId) return;
+    e.preventDefault();
+    liveCursor = { x: e.clientX, y: e.clientY };
+    if (activePointer.mode === "pet") {
+      const hit = activePointer.pet;
+      dispatchToPet(hit, "pointermove", e, false);
+      const ps = petSession.get(hit.id);
+      if (ps && bank && bank[hit.charId]) {
+        const elapsed = Date.now() - ps.startedAt;
+        if (!ps.saidGentle && elapsed > 650) {
+          ps.saidGentle = true;
+          const line = pickNonRepeating(hit.charId + ":petG", bank[hit.charId].petGentle);
+          if (line) speakOnPet(hit, line, 2600);
+        } else if (!ps.saidLong && elapsed > 2900) {
+          ps.saidLong = true;
+          const line = pickNonRepeating(hit.charId + ":petL", bank[hit.charId].petLong);
+          if (line) speakOnPet(hit, line, 3000);
+        }
+      }
+    } else {
+      dispatchToPet(activePointer.pet, "pointermove", e, true);
+    }
+  });
+
+  function finishPointer(e) {
+    if (!activePointer || e.pointerId !== activePointer.pointerId) return;
+    e.preventDefault();
+    liveCursor = { x: e.clientX, y: e.clientY };
+    const ap = activePointer;
+    activePointer = null;
+    if (ap.mode === "pet") {
+      dispatchToPet(ap.pet, "pointerleave", e, false);
+      const ps = petSession.get(ap.pet.id);
+      petSession.delete(ap.pet.id);
+      if (ps && ps.saidGentle && bank && bank[ap.pet.charId] && bank[ap.pet.charId].petStop) {
+        const line = pickNonRepeating(ap.pet.charId + ":petStop", bank[ap.pet.charId].petStop);
+        if (line) setTimeout(() => speakOnPet(ap.pet, line, 2400), 320);
+      }
+    } else {
+      dispatchToPet(ap.pet, "pointerup", e, false);
+    }
+  }
+  router.addEventListener("pointerup", finishPointer);
+  router.addEventListener("pointercancel", finishPointer);
+
+  // =========================================================================
+  // NEW v4: Interactive Snacks & Toys + Laser Dot!
+  // =========================================================================
+  window.__giveProp = function (propId) {
+    banterRunToken++;
+    const chaz = getPetByCharId("chaz");
+    const riley = getPetByCharId("riley");
+
+    if (propId === "laser") {
+      const dot = document.createElement("div");
+      dot.className = "laser-dot";
+      fxLayer.appendChild(dot);
+      const t0 = performance.now();
+      const dur = 5200;
+      if (chaz) {
+        speakOnPet(chaz, pickNonRepeating("laserC", ["WHOA! What is that red dot?!", "*ears perk* Hold on, I almost had it!", "*wag* Get back here, little light!"]), 2600);
+        postToSwift({ type: "sound", charId: "chaz", cue: "bark" });
+      }
+      if (riley) {
+        setTimeout(() => speakOnPet(riley, pickNonRepeating("laserR", ["...really. A laser pointer.", "*stares* I'm not chasing that.", "Chaz is gonna knock himself out."]), 2800), 1500);
+      }
+      function stepLaser(now) {
+        const u = (now - t0) / dur;
+        if (u >= 1) { dot.remove(); return; }
+        const lx = bgW * (0.5 + 0.36 * Math.sin(u * 13.0) * Math.cos(u * 4.5));
+        const ly = bgH * (0.55 + 0.20 * Math.cos(u * 11.0));
+        dot.style.left = lx + "px";
+        dot.style.top = ly + "px";
+        if (Math.random() < 0.08 && chaz && chaz.iframe && chaz.iframe.contentWindow && chaz.iframe.contentWindow.__emitFromHost) {
+          chaz.iframe.contentWindow.__emitFromHost("react", { kind: "beat", strength: 0.75, interval: 280 });
+        }
+        requestAnimationFrame(stepLaser);
+      }
+      requestAnimationFrame(stepLaser);
+      return;
+    }
+
+    const propMap = {
+      creamsicle: {
+        icon: "🍊", target: riley || chaz, other: chaz, sound: "purr",
+        lines: ["...wait. An orange creamsicle?", "*purr* Alright. You win.", "Can't beat an orange creamsicle."],
+        otherLines: ["Heh, look at Riley's face!", "Save me a bite! Wait... we can't actually eat it."]
+      },
+      caramel_apple: {
+        icon: "🍎", target: riley || chaz, other: chaz, sound: "longPurr",
+        lines: ["A caramel apple... nice.", "*purr* Best fall snack right there.", "Alright, I respect this."],
+        otherLines: ["Ooh, autumn vibes! Good pick!", "Riley's totally melting right now."]
+      },
+      gum: {
+        icon: "🍬", target: riley || chaz, other: chaz, sound: "click",
+        lines: ["...gum? Thanks.", "Finally. Been missing having pockets.", "Word. Appreciate it."],
+        otherLines: ["Riley always used to carry gum on him!", "Can dogs have gum? Probably not."]
+      },
+      chips: {
+        icon: "🍟", target: chaz || riley, other: riley, sound: "bark",
+        lines: ["*wag* YES! Chips!!", "Oh man, late-night snack run right here!", "*sniff* Best thing on this screen!"],
+        otherLines: ["Don't get crumbs in here, Chaz.", "...pass one over here."]
+      },
+      soda: {
+        icon: "🥤", target: chaz || riley, other: riley, sound: "pant",
+        lines: ["A cold soda?! *wag* You're the best!", "Reminds me of corner-store runs at night!", "Aw man, I needed this!"],
+        otherLines: ["He's gonna be bouncing off the walls now.", "Great. Caffeinated blue dog."]
+      }
+    };
+
+    const spec = propMap[propId];
+    if (!spec || !spec.target) return;
+    const tp = spec.target;
+    const tx = tp.x + tp.geom.width / 2;
+    const ty = tp.y + tp.geom.bubbleZone + tp.geom.size * 0.48;
+
+    const el = document.createElement("div");
+    el.className = "prop-float";
+    el.textContent = spec.icon;
+    el.style.left = tx + "px";
+    el.style.top = (bgH - 90) + "px";
+    fxLayer.appendChild(el);
+
+    el.animate([
+      { top: (bgH - 90) + "px", transform: "translate(-50%, -50%) scale(0.7) rotate(-18deg)", opacity: 0.9 },
+      { top: (ty - 24) + "px", transform: "translate(-50%, -50%) scale(1.25) rotate(12deg)", opacity: 1, offset: 0.55 },
+      { top: ty + "px", transform: "translate(-50%, -50%) scale(0.35) rotate(0deg)", opacity: 0 }
+    ], { duration: 920, easing: "cubic-bezier(.22,.8,.36,1)" }).onfinish = () => el.remove();
+
+    setTimeout(() => {
+      pulseHappyOnPet(tp);
+      postToSwift({ type: "sound", charId: tp.charId, cue: spec.sound });
+      speakOnPet(tp, pickNonRepeating("prop:" + propId, spec.lines), 3200);
+      if (spec.other && Math.random() < 0.72) {
+        setTimeout(() => {
+          speakOnPet(spec.other, pickNonRepeating("propO:" + propId, spec.otherLines), 2900);
+        }, 1750);
+      }
+    }, 460);
+  };
+
+  // =========================================================================
+  // NEW v4: Talk & Mood Check-In Router (all 140+ sections!)
+  // =========================================================================
+  window.__talkCategory = function (catKey) {
+    banterRunToken++;
+    if (!bank) return;
+    const chaz = getPetByCharId("chaz");
+    const riley = getPetByCharId("riley");
+    const first = Math.random() < 0.55 ? chaz : riley;
+    const second = (first === chaz) ? riley : chaz;
+
+    if (first && bank[first.charId] && bank[first.charId][catKey] && bank[first.charId][catKey].length) {
+      const line1 = pickNonRepeating("talk:" + first.charId + ":" + catKey, bank[first.charId][catKey]);
+      speakOnPet(first, line1, 3400);
+      if (catKey === "compliment" || catKey === "userHappy" || catKey === "valWin" || catKey === "userDidGood") {
+        pulseHappyOnPet(first);
+      }
+    }
+    if (second && bank[second.charId] && bank[second.charId][catKey] && bank[second.charId][catKey].length) {
+      const line2 = pickNonRepeating("talk:" + second.charId + ":" + catKey, bank[second.charId][catKey]);
+      setTimeout(() => {
+        speakOnPet(second, line2, 3400);
+      }, 1700);
+    }
+  };
+
+  window.__talkFreeText = function (rawMsg) {
+    const s = String(rawMsg || "").toLowerCase().trim();
+    if (!s) return;
+    if (/(hi|hey|hello|yo|morning|sup)/.test(s)) return window.__talkCategory("sayHello");
+    if (/(bye|later|night|gotta go|cya)/.test(s)) return window.__talkCategory("sayGoodbye");
+    if (/(thank|thx|ty)/.test(s)) return window.__talkCategory("sayThanks");
+    if (/(sorry|my bad|apolog)/.test(s)) return window.__talkCategory("saySorry");
+    if (/(can't sleep|cant sleep|insomnia|wide awake)/.test(s)) return window.__talkCategory("userCantSleep");
+    if (/(tired|sleepy|exhausted|wiped|nap)/.test(s)) return window.__talkCategory("userTired");
+    if (/(stress|overwhelm|anxious|exam|deadline|work)/.test(s)) return window.__talkCategory("userStressed");
+    if (/(sad|down|depress|lonely|cry|rough|hurt)/.test(s)) return window.__talkCategory("userSad");
+    if (/(angry|mad|pissed|annoyed|rage|tilted)/.test(s)) return window.__talkCategory("userAngry");
+    if (/(sick|ill|cold|flu|headache|fever)/.test(s)) return window.__talkCategory("userSick");
+    if (/(val|valorant|rank|clutch|ace|won|win)/.test(s)) {
+      return window.__talkCategory(/(lost|lose|derank|throw)/.test(s) ? "valLoss" : "valWin");
+    }
+    if (/(code|coding|roblox|unity|studio|bug|build|dev)/.test(s)) return window.__talkCategory("coding");
+    if (/(good boy|cute|love|awesome|proud|best|handsome)/.test(s)) return window.__talkCategory("compliment");
+    if (/(weird|nerd|dork|idiot|smelly|tiny|short)/.test(s)) return window.__talkCategory("tease");
+    if (/(did it|passed|finished|yay|happy|great|excited)/.test(s)) return window.__talkCategory("userDidGood");
+    if (/(fail|messed up|lost|suck)/.test(s)) return window.__talkCategory("userFailed");
+    if (/(how are|how u|you okay|u ok)/.test(s)) return window.__talkCategory("askHow");
+    if (/(think|mind|what's up|whats up)/.test(s)) return window.__talkCategory("askThinking");
+    if (/(song|music|spotify|beat|listen)/.test(s)) return window.__talkCategory("musicStart");
+    if (/(food|hungry|snack|eat|apple|creamsicle|chips)/.test(s)) return window.__talkCategory("foodReaction");
+    window.__startBanter();
+  };
+
+  // =========================================================================
+  // NEW v4: Music Beat-Reactive Engine (Feeds BUG Clicker's real RV.beat!)
+  // =========================================================================
+  window.__setBeatBpm = function (bpm) {
+    clearInterval(beatTimer);
+    beatTimer = null;
+    beatBpm = Math.max(0, Number(bpm) || 0);
+    if (beatBpm <= 0) {
+      if (bank) {
+        const p = Math.random() < 0.5 ? getPetByCharId("chaz") : getPetByCharId("riley");
+        if (p && bank[p.charId] && bank[p.charId].musicStop) {
+          speakOnPet(p, pickNonRepeating("mstop", bank[p.charId].musicStop), 2500);
+        }
+      }
+      return;
+    }
+    const intervalMs = Math.round(60000 / beatBpm);
+    if (bank) {
+      const p = Math.random() < 0.55 ? getPetByCharId("chaz") : getPetByCharId("riley");
+      if (p && bank[p.charId] && bank[p.charId].musicStart) {
+        speakOnPet(p, pickNonRepeating("mstart", bank[p.charId].musicStart), 2600);
+      }
+    }
+    const fireBeat = () => {
+      for (const p of pets.values()) {
+        if (p.iframe && p.iframe.contentWindow && p.iframe.contentWindow.__emitFromHost) {
+          p.iframe.contentWindow.__emitFromHost("react", {
+            kind: "beat",
+            strength: beatBpm >= 125 ? 0.95 : 0.72,
+            interval: intervalMs
+          });
+        }
+      }
+    };
+    fireBeat();
+    beatTimer = setInterval(fireBeat, intervalMs);
+  };
+
+  window.__setBackdrop = function (name) {
+    currentBackdrop = name || "fireflies";
+  };
+
+  window.__startBanter = async function () {
+    if (!bank || !Array.isArray(bank.banter) || !bank.banter.length) return;
+    const chazPet = getPetByCharId("chaz");
+    const rileyPet = getPetByCharId("riley");
+    if (!chazPet || !rileyPet) return;
+    const myToken = ++banterRunToken;
+    const conv = pickNonRepeating("banterConvo", bank.banter);
+    if (!conv || !conv.beats) return;
+    for (const beat of conv.beats) {
+      if (myToken !== banterRunToken) return;
+      const target = beat.who === "riley" ? rileyPet : chazPet;
+      const holdMs = Math.max(2100, Math.min(3900, 1400 + beat.text.length * 46));
+      speakOnPet(target, beat.text, holdMs + 300);
+      await new Promise(r => setTimeout(r, holdMs));
+    }
+  };
+
+  function scheduleIdleBanter() {
+    clearTimeout(idleBanterTimer);
+    idleBanterTimer = setTimeout(() => {
+      if (!activePointer) window.__startBanter();
+      scheduleIdleBanter();
+    }, 52000 + Math.random() * 26000);
+  }
+
+  window.__setMode = function (mode) { interactionMode = (mode === "pet") ? "pet" : "drag"; };
+
+  window.__setScale = function (sizePx) {
+    const prev = petScaleSize;
+    petScaleSize = Math.max(120, Math.min(270, Number(sizePx) || 186));
+    const grew = petScaleSize > prev;
+    for (const p of pets.values()) {
+      const cx = p.x + p.geom.width / 2, cy = p.y + p.geom.bubbleZone + p.geom.size * 0.5;
+      p.geom = calcGeom(petScaleSize);
+      p.iframe.width = p.geom.width; p.iframe.height = p.geom.height;
+      p.iframe.style.width = p.geom.width + "px"; p.iframe.style.height = p.geom.height + "px";
+      placePet(p, cx - p.geom.width / 2, cy - p.geom.bubbleZone - p.geom.size * 0.5);
+      if (p.iframe.contentWindow && p.iframe.contentWindow.__emitFromHost) {
+        p.iframe.contentWindow.__emitFromHost("data", {
+          pet: { id: p.id, charId: p.charId, size: p.geom.size, flip: !!p.flip, lock: false, mute: true, clickThrough: true },
+          char: p.charData, geom: p.geom, lift: 0, area: areaForPet(p),
+          prefs: { ui: { bubbleTheme: "light", lite: false, reduceMotion: false, menuStyle: "none" } }
+        });
+      }
+    }
+    const arr = [...pets.values()];
+    const speaker = arr[Math.floor(Math.random() * arr.length)];
+    if (speaker && bank && bank[speaker.charId]) {
+      const pool = grew ? bank[speaker.charId].resizeBig : bank[speaker.charId].resizeSmall;
+      const line = pickNonRepeating(speaker.charId + ":resize", pool);
+      if (line) setTimeout(() => speakOnPet(speaker, line, 2600), 250);
+    }
+  };
+
+  window.__resetLayout = function () {
+    const arr = [...pets.values()];
+    if (arr[0]) { placePet(arr[0], window.innerWidth * 0.28 - arr[0].geom.width / 2, window.innerHeight * 0.56 - arr[0].geom.bubbleZone - arr[0].geom.size * 0.5); sendArea(arr[0]); }
+    if (arr[1]) { placePet(arr[1], window.innerWidth * 0.72 - arr[1].geom.width / 2, window.innerHeight * 0.56 - arr[1].geom.bubbleZone - arr[1].geom.size * 0.5); sendArea(arr[1]); }
+  };
+
+  window.__reloadPair = async function (leftId, rightId) {
+    banterRunToken++;
+    stage.innerHTML = "";
+    pets.clear();
+    await spawnPet("left", leftId || "chaz", 0.28, 0.56);
+    if (rightId && rightId !== leftId) await spawnPet("right", rightId, 0.72, 0.56);
+    setTimeout(() => {
+      const chaz = getPetByCharId("chaz"), riley = getPetByCharId("riley");
+      const target = Math.random() < 0.55 ? (chaz || riley) : (riley || chaz);
+      if (target) {
+        const line = pickNonRepeating(target.charId + ":greet", contextualGreetingPool(target.charId));
+        if (line) speakOnPet(target, line, 3200);
+      }
+    }, 1100);
+    scheduleIdleBanter();
+  };
+
+  window.addEventListener("resize", () => {
+    for (const p of pets.values()) { placePet(p, p.x, p.y); sendArea(p); }
+  });
+
+  (async function boot() {
+    try {
+      const r = await fetch("pocketclicker://app/dialogue_bank.json");
+      if (r.ok) bank = await r.json();
+    } catch (e) {}
+    const params = new URLSearchParams(location.search);
+    if (params.get("bg")) currentBackdrop = params.get("bg");
+    await window.__reloadPair(params.get("left") || "chaz", params.get("right") || "riley");
+  })();
+})();
+</script>
+</body>
+</html>
